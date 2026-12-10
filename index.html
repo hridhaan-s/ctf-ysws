@@ -27,7 +27,7 @@
       </div>
     </header>
 
-    <section id="briefing" class="briefing panel">
+    <section id="briefing" class="briefing">
       <div class="agent">
         <div class="agent-art">
           <img src="art/cole_wilson_detective_dino.png" alt="Agent Orpheus, a dinosaur in a detective hat, holding a magnifying glass and a red flag" class="dino">
@@ -45,7 +45,10 @@
         <p class="hand caption">agent orpheus<br><span>(that's her hat)</span></p>
       </div>
       <div class="brief">
-        <div class="letter">
+        <div class="paper">
+          <span class="tape tape-l" aria-hidden="true"></span>
+          <span class="tape tape-r" aria-hidden="true"></span>
+          <p>Agent,</p>
           <p>When people hear "Hack Club", they think we hack. Do we? Honestly... not yet. That changes now.</p>
           <p>This is a CTF: Capture The Flag. You break into stuff that was built to be broken and grab the flag hidden inside. Find the 5 flags on this site, then build your own challenge and we'll ship you a prize.</p>
           <p class="sign">- Orpheus</p>
@@ -60,11 +63,13 @@
     <section id="wanted">
       <h2 class="title">Most wanted <span class="hand note">5 flags are hidden on this site</span></h2>
       <div class="turnin">
-        <img src="art/Athul0491_Spy.png" alt="A sly dinosaur" class="dino">
-        <div class="turnin-body">
-          <p class="turnin-head">Got a flag? Turn it in.</p>
+        <img src="art/Athul0491_Spy.png" alt="A sly dinosaur peeking out" class="dino peek">
+        <div class="envelope">
+          <div class="env-stamp">EVIDENCE</div>
+          <div class="env-meta">CASE NO. 001 &middot; RAPTOR GANG &middot; HANDLE WITH CARE</div>
+          <p class="env-head">Got a flag? Drop it in here.</p>
           <form id="flagform" autocomplete="off">
-            <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
+            <input type="text" id="flag" placeholder="flag{...}" spellcheck="false" aria-label="Flag">
             <button type="submit" class="btn btn-green">Turn it in</button>
           </form>
           <p id="flagmsg" class="small"></p>

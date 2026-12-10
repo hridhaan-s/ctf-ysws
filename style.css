@@ -86,15 +86,16 @@ section { margin-bottom: 30px; }
 .title::before { content: "> "; color: #ff5555; }
 .note { font-size: 18px; color: #ffff55; text-transform: none; letter-spacing: 0; margin-left: 10px; display: inline-block; transform: rotate(-2deg); }
 
-.briefing { display: flex; gap: 26px; align-items: center; }
-.agent { flex: 0 0 340px; text-align: center; }
-.agent .dino { width: 220px; }
+.briefing { display: flex; align-items: center; padding: 20px 0 10px; }
+.agent { flex: 0 0 400px; text-align: center; position: relative; z-index: 2; }
+.agent .dino { width: 240px; }
 .agent-art > * { animation: bob 4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px) rotate(-1deg); } }
 .caption { margin: 0; font-size: 22px; color: #fff; line-height: 1.1; transform: rotate(-3deg); }
 .caption span { font-size: 16px; color: #888; }
 
-.brief { flex: 1; min-width: 0; }
+.brief { flex: 1; min-width: 0; padding-top: 30px; }
+.brief-btns { padding-left: 74px; }
 .typed {
   margin: 0 0 18px;
   min-height: 520px;
@@ -106,12 +107,29 @@ section { margin-bottom: 30px; }
   cursor: pointer;
 }
 .typed::after { content: "\2588"; animation: blink 1s steps(2) infinite; color: #55ff55; }
-.letter { max-width: 56ch; margin: 0 0 24px; color: #55ff55; font-size: 24px; line-height: 1.3; }
-.letter p { margin: 0 0 16px; }
-.letter .sign { font: 28px "Patrick Hand", cursive; color: #fff; margin: 0; }
+.paper {
+  position: relative;
+  padding: 30px 34px 26px 74px;
+  color: #22306a;
+  font: 25px/34px "Patrick Hand", "Comic Sans MS", cursive;
+  background:
+    linear-gradient(90deg, transparent 56px, rgba(236, 55, 80, .5) 56px, rgba(236, 55, 80, .5) 58px, transparent 58px),
+    repeating-linear-gradient(transparent 0, transparent 33px, rgba(70, 110, 190, .3) 33px, rgba(70, 110, 190, .3) 34px),
+    #f4ecd6;
+  background-position: 0 0, 0 30px, 0 0;
+  box-shadow: 0 12px 28px rgba(0,0,0,.7), inset 0 0 50px rgba(150, 120, 60, .18);
+  transform: rotate(-1.2deg);
+  margin: 0 0 30px;
+}
+.paper p { margin: 0 0 34px; }
+.paper p:first-of-type { margin-bottom: 0; }
+.paper .sign { margin: 0; font-size: 30px; text-align: right; color: #c41e3a; transform: rotate(-3deg); }
+.tape { position: absolute; top: -13px; width: 96px; height: 28px; background: rgba(255, 248, 210, .55); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.tape-l { left: 30px; transform: rotate(-6deg); }
+.tape-r { right: 30px; transform: rotate(5deg); }
 
-.agent-art { position: relative; width: 220px; margin: 0 auto 0 0; }
-.held-flag { position: absolute; left: 0; top: 0; width: 330px; height: 220px; overflow: visible; pointer-events: none; }
+.agent-art { position: relative; width: 240px; margin: 0 auto 0 0; }
+.held-flag { position: absolute; left: 0; top: 0; width: 360px; height: 240px; overflow: visible; pointer-events: none; }
 .held-text { font: 24px "Patrick Hand", cursive; fill: #fff; }
 
 .brief-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -175,78 +193,55 @@ section { margin-bottom: 30px; }
 .clues li.got b { color: #1d7a2e; text-decoration: line-through; }
 .clues li.got::before { content: "\2611"; color: #1d7a2e; }
 
-.turnin { display: flex; align-items: center; gap: 20px; max-width: 640px; margin: 0 auto; padding: 16px 22px; border: 1px dashed #55ff55; }
-.turnin .dino { width: 110px; flex-shrink: 0; }
-.turnin-body { flex: 1; min-width: 0; }
-.turnin-head { margin: 0 0 10px; font: 26px "Patrick Hand", cursive; color: #fff; }
-
-.poster {
-  margin: 0;
-  width: 100%;
-  padding: 14px 14px 16px;
-  text-align: center;
-  color: #3b2a14;
-  background: #e8d9b5;
-  box-shadow: 0 8px 20px rgba(0,0,0,.7), inset 0 0 40px rgba(120, 80, 30, .35);
-  transform: rotate(var(--r));
-  transition: transform .2s;
+.turnin { position: relative; max-width: 620px; margin: 10px auto 0; padding-left: 90px; }
+.peek { position: absolute; left: -10px; bottom: 6px; width: 130px; z-index: 0; }
+.envelope {
   position: relative;
+  z-index: 1;
+  padding: 26px 28px 20px;
+  color: #3b2a14;
+  background: #d8b57a;
+  box-shadow: 0 10px 24px rgba(0,0,0,.7), inset 0 0 40px rgba(110, 70, 20, .35);
+  transform: rotate(1deg);
 }
-.poster::before {
+.envelope::before {
   content: "";
   position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 14px;
+  left: 0;
+  right: 0;
+  top: 0;
   height: 14px;
-  margin-left: -7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ff8888, #aa0000);
-  box-shadow: 0 2px 3px rgba(0,0,0,.6);
+  background: #c9a364;
+  border-bottom: 1px solid rgba(80, 50, 10, .3);
 }
-.poster:hover { transform: rotate(0) scale(1.04); }
-.poster-top { font: bold 42px/1 Impact, "Arial Black", sans-serif; letter-spacing: .06em; color: #4a2c0f; }
-.poster img { width: 170px; height: 150px; object-fit: contain; margin: 8px auto 4px; display: block; mix-blend-mode: multiply; filter: sepia(.6) contrast(1.2); }
-.poster-name { font: 24px "Patrick Hand", cursive; color: #2a1a08; }
-.poster-crime { font: 12px Georgia, serif; font-style: italic; margin-bottom: 8px; }
-.poster-bounty { font: bold 15px Impact, "Arial Black", sans-serif; letter-spacing: .05em; color: #8b1a1a; border-top: 2px solid #4a2c0f; border-bottom: 2px solid #4a2c0f; padding: 3px 0; }
-
-.doc { max-width: 720px; margin: 70px auto 40px; }
-.doc p { color: #bbb; margin: 0 0 14px; max-width: 64ch; }
-.doc b { color: #fff; font-weight: normal; }
-.doc-head { position: relative; padding: 10px 0 30px; }
-.doc-title { margin: 0 0 12px; font: 66px/1 "VT323", monospace; color: #fff; letter-spacing: .01em; }
-.squig { position: relative; display: inline-block; }
-.squig svg { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 12px; }
-.doc-lede { font-size: 26px; color: #ddd !important; margin: 0 0 6px !important; }
-.doc-link { font-size: 24px; color: #ff5555; text-underline-offset: 4px; }
-.doc-link:hover { color: #ff8888; }
-.flank { position: absolute; width: 130px; pointer-events: none; }
-.flank-l { left: -170px; top: 40px; transform: rotate(-8deg); }
-.flank-r { right: -170px; top: -10px; transform: rotate(6deg); }
-.doc-h { margin: 46px 0 12px; font: 40px/1 "VT323", monospace; color: #fff; }
-.fine { font-size: 18px; color: #888 !important; }
-.fine b { color: #ddd; }
-.rule-label { display: flex; align-items: center; gap: 14px; margin: 20px 0 6px; color: #ddd; font-size: 21px; }
-.rule-label::after { content: ""; flex: 1; border-top: 1px solid #2a2a2a; }
-.rows { margin-bottom: 8px; }
-.row { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 12px 0; align-items: baseline; }
-.row .val { font: 36px/1 "VT323", monospace; color: var(--c, #ff5555); text-transform: lowercase; }
-.cat-web { --c: #55ffff; }
-.cat-crypto { --c: #55ff55; }
-.cat-pwn { --c: #ff5555; }
-.cat-rev { --c: #ff55ff; }
-.cat-forensics { --c: #8888ff; }
-.row .val.gold { color: #ffff55; }
-.row b { display: block; font-size: 23px; color: #fff; }
-.row span { color: #999; }
-.ship { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; margin: 16px 0 18px; }
-.ship div { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; }
-.ship i { grid-row: span 2; font-style: normal; font-size: 26px; line-height: 1; color: #ff5555; }
-.ship b { font-size: 23px; color: #fff; }
-.ship span { color: #999; font-size: 18px; }
-.split { display: grid; grid-template-columns: 1fr 170px; gap: 24px; align-items: center; }
-.split .dino { width: 170px; }
+.env-stamp {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font: bold 26px/1 Impact, "Arial Black", sans-serif;
+  letter-spacing: .08em;
+  color: #b3202a;
+  border: 3px solid #b3202a;
+  padding: 3px 10px;
+  transform: rotate(8deg);
+  opacity: .85;
+  mix-blend-mode: multiply;
+}
+.env-meta { padding-right: 170px; font: 13px "Courier New", monospace; letter-spacing: .06em; color: #6b4e22; margin: 4px 0 10px; }
+.env-head { margin: 0 0 12px; font: 30px "Patrick Hand", cursive; color: #2a1a08; }
+.envelope #flag {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed #6b4e22;
+  color: #22306a;
+  font: 26px "Patrick Hand", cursive;
+  padding: 2px 4px;
+}
+.envelope #flag::placeholder { color: rgba(59, 42, 20, .45); }
+.envelope #flag:focus { border-bottom-style: solid; border-color: #22306a; }
+.envelope #flagmsg.ok { color: #1d6b2a; }
+.envelope #flagmsg.no { color: #b3202a; }
+.envelope #flagmsg { font: 19px "Patrick Hand", cursive; }
 
 .hints { border: 0; max-width: 900px; margin: 18px auto 0; }
 .hints > summary {
@@ -329,7 +324,12 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 @media (max-width: 860px) {
   .briefing { flex-direction: column; }
   .agent { flex: none; }
+  .agent { flex: none; }
+  .agent .dino, .agent-art { width: 200px; }
+  .held-flag { width: 300px; height: 200px; }
   .agent-art { margin: 0 auto 0 calc(50% - 150px); }
+  .env-meta { padding-right: 0; margin-top: 40px; }
+  .brief-btns { padding-left: 0; }
   .hud { gap: 12px; font-size: 11px; }
 }
 @media (max-width: 560px) {
@@ -338,7 +338,9 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
   .ship { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
   .split .dino { width: 130px; }
-  .turnin { flex-direction: column; text-align: center; }
+  .turnin { padding-left: 0; }
+  .peek { display: none; }
+  .env-stamp { font-size: 18px; }
   #flagform { flex-direction: column; }
   .logo img { height: 38px; }
 }
