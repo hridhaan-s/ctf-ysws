@@ -104,9 +104,19 @@ $("flagform").addEventListener("submit", async e => {
     confetti(160, innerWidth * 0.25, innerHeight * 0.9);
     setTimeout(() => confetti(160, innerWidth * 0.75, innerHeight * 0.9), 250);
     setTimeout(() => confetti(160, innerWidth * 0.5, innerHeight * 0.9), 500);
-    pop("ALL 5 FLAGS", "The Raptor Gang is finished. Now go build a trap.");
+    setTimeout(openFinale, 1400);
   }
 });
+
+function openFinale() {
+  $("finale").hidden = false;
+  $("finale-go").focus();
+}
+function closeFinale() { $("finale").hidden = true; }
+$("finale-close").addEventListener("click", closeFinale);
+$("finale-go").addEventListener("click", closeFinale);
+$("finale").addEventListener("click", e => { if (e.target.id === "finale") closeFinale(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("finale").hidden) closeFinale(); });
 
 const links = [...document.querySelectorAll('.bar a[href^="#"]')];
 const spy = new IntersectionObserver(entries => {

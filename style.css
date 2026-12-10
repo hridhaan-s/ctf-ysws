@@ -344,3 +344,21 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 }
 
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 40; }
+.finale { position: fixed; inset: 0; z-index: 35; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.75); }
+.finale[hidden] { display: none; }
+.finale-box {
+  position: relative;
+  max-width: 480px;
+  padding: 26px 28px 24px;
+  text-align: center;
+  background: #050505;
+  border: 2px solid #55ff55;
+  box-shadow: 8px 8px 0 #00aa00;
+  animation: finale-in .35s cubic-bezier(.2, .8, .2, 1);
+}
+.finale-box .dino { width: 150px; margin: -6px auto 6px; }
+.finale-box h3 { margin: 0 0 10px; font: 32px/1.1 "Patrick Hand", cursive; color: #fff; }
+.finale-box p { margin: 0 0 20px; color: #bbb; }
+.finale-btns { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+@keyframes finale-in { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .finale-box { animation: none; } }
