@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Press+Start+2P&family=VT323&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script>try { if (sessionStorage.getItem("hcctf-in")) document.documentElement.classList.add("in"); else document.documentElement.classList.add("splashing"); } catch (e) {}</script>
+  <script>try { if (/[?&]splash\b/.test(location.search)) sessionStorage.removeItem("hcctf-in"); if (sessionStorage.getItem("hcctf-in")) document.documentElement.classList.add("in"); else document.documentElement.classList.add("splashing"); } catch (e) {}</script>
   <noscript><style>.splash { display: none; }</style></noscript>
 </head>
 <body>
