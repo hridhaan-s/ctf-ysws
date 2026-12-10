@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coming soon · Hack Club CTF</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="https://assets.hackclub.com/favicons/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="soon-page">
+  <div class="tape-band tape-top" aria-hidden="true"><span>UNDER CONSTRUCTION &middot; DO NOT CROSS &middot; UNDER CONSTRUCTION &middot; DO NOT CROSS &middot; UNDER CONSTRUCTION &middot; DO NOT CROSS &middot; UNDER CONSTRUCTION &middot; DO NOT CROSS &middot;</span></div>
+  <main class="soon-main">
+    <a href="index.html" class="logo"><img src="logo.png" alt="Hack Club CTF"></a>
+    <p class="soon-cmd">$ cd <span id="soon-path">/this-page</span></p>
+    <p class="soon-err">bash: permission denied (for now)</p>
+    <h1 class="soon-title">coming soon</h1>
+    <figure class="soon-art">
+      <img src="art/orpheus-fixing-bugs.png" alt="Orpheus at a computer saying I'm going to fix this bug" class="dino">
+    </figure>
+    <p class="soon-text">Orpheus is still building this one. Try breaking in later, or go catch the Most Wanted while you wait.</p>
+    <div class="soon-btns">
+      <a href="index.html#wanted" class="btn btn-green btn-lg">Back to the hunt</a>
+      <a href="https://forms.hackclub.com/ctf" class="btn btn-yellow" target="_blank" rel="noopener">Hack Club CTF Team</a>
+    </div>
+  </main>
+  <div class="tape-band tape-bot" aria-hidden="true"><span>COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot;</span></div>
+  <script>
+    const p = new URLSearchParams(location.search).get("p");
+    const names = { labs: "/labs", team: "/ctf-team", signin: "/sign-in" };
+    if (names[p]) document.getElementById("soon-path").textContent = names[p];
+  </script>
+</body>
+</html>
