@@ -497,6 +497,14 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .tape-band span { display: inline-block; padding: 4px 14px; background: #ffd23f; }
 .tape-top { transform: rotate(-2deg); margin-top: 18px; }
 .tape-bot { transform: rotate(1.5deg); margin-bottom: 18px; }
+.briefing { display: block; padding: 10px 0; }
+.brief { max-width: 680px; margin: 0 auto; padding: 0; }
+.letter { font: 26px/1.45 "VT323", monospace; color: #ddd; }
+.letter p { margin: 0 0 18px; }
+.letter p:first-of-type { color: #55ff55; margin-bottom: 6px; }
+.letter .sign { margin: 6px 0 0; font: 30px "Patrick Hand", cursive; color: #ec3750; text-align: right; transform: rotate(-3deg); }
+html, body { overflow-x: clip; }
+
 @media (max-width: 560px) { .soon-title { font-size: 24px; } }
 
 @media (prefers-reduced-motion: reduce) { .credit-note { transition: none; } }
