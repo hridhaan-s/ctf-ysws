@@ -17,7 +17,6 @@
       <nav class="bar">
         <a href="#briefing" class="on">Briefing</a>
         <a href="#wanted">Most wanted</a>
-        <a href="#flags">Flag drop</a>
         <a href="#build">Build a trap</a>
         <a href="#rules">Rules</a>
         <a href="#faq">FAQ</a>
@@ -30,73 +29,87 @@
 
     <section id="briefing" class="briefing panel">
       <div class="agent">
-        <img src="art/cole_wilson_detective_dino.png" alt="Agent Orpheus, a dinosaur in a detective hat holding a magnifying glass" class="dino">
+        <div class="agent-art">
+          <img src="art/cole_wilson_detective_dino.png" alt="Agent Orpheus, a dinosaur in a detective hat, holding a magnifying glass and a red flag" class="dino">
+          <svg class="held-flag" viewBox="0 0 375 250" aria-hidden="true">
+            <g filter="url(#wob)">
+              <path d="M134 199 L270 24" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path fill="#ec3750" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M268 26 C296 14 326 38 362 22 L356 84 C326 98 298 74 270 86 Z">
+                <animate attributeName="d" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" values="M268 26 C296 14 326 38 362 22 L356 84 C326 98 298 74 270 86 Z; M268 26 C298 34 330 12 362 30 L358 90 C328 76 300 100 270 86 Z; M268 26 C296 14 326 38 362 22 L356 84 C326 98 298 74 270 86 Z"/>
+              </path>
+              <circle cx="270" cy="22" r="4" fill="#ffff55" stroke="#fff" stroke-width="1.5"/>
+            </g>
+            <text x="314" y="62" text-anchor="middle" class="held-text" transform="rotate(-4 314 58)">CTF</text>
+          </svg>
+        </div>
         <p class="hand caption">agent orpheus<br><span>(that's her hat)</span></p>
       </div>
       <div class="brief">
-        <div class="flagwrap">
-          <div class="cloth">
-            <svg class="cloth-bg" viewBox="0 0 700 380" preserveAspectRatio="none" aria-hidden="true">
-              <path fill="#ec3750" d="M10 34 C170 -6 320 22 460 62 C560 90 630 72 695 30 L638 190 L695 350 C630 386 560 398 460 372 C320 338 170 302 10 342 Z">
-                <animate attributeName="d" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" values="M10 34 C170 -6 320 22 460 62 C560 90 630 72 695 30 L638 190 L695 350 C630 386 560 398 460 372 C320 338 170 302 10 342 Z; M10 34 C170 12 320 2 460 42 C560 70 630 92 695 42 L644 194 L695 342 C630 368 560 378 460 356 C320 322 170 322 10 342 Z; M10 34 C170 -6 320 22 460 62 C560 90 630 72 695 30 L638 190 L695 350 C630 386 560 398 460 372 C320 338 170 302 10 342 Z"/>
-              </path>
-            </svg>
-            <div class="cloth-text">
-              <p>When people hear "Hack Club", they think we hack. Do we? Honestly... not yet. That changes now.</p>
-              <p>This is a CTF: Capture The Flag. You break into stuff that was built to be broken and grab the flag hidden inside. Find the 5 flags on this site, then build your own challenge and we'll ship you a prize.</p>
-              <p class="sign">- Orpheus</p>
-            </div>
-          </div>
+        <div class="letter">
+          <p>When people hear "Hack Club", they think we hack. Do we? Honestly... not yet. That changes now.</p>
+          <p>This is a CTF: Capture The Flag. You break into stuff that was built to be broken and grab the flag hidden inside. Find the 5 flags on this site, then build your own challenge and we'll ship you a prize.</p>
+          <p class="sign">- Orpheus</p>
         </div>
         <div class="brief-btns">
-          <a href="#flags" class="btn btn-green btn-lg">Accept mission</a>
+          <a href="#wanted" class="btn btn-green btn-lg">Accept mission</a>
           <a href="#build" class="btn btn-yellow">I want to build</a>
         </div>
       </div>
     </section>
 
     <section id="wanted">
-      <h2 class="title">Most wanted <span class="hand note">&larr; seen them? report to #ctf</span></h2>
+      <h2 class="title">Most wanted <span class="hand note">catch them, then turn in the flags</span></h2>
       <div class="posters">
-        <figure class="poster" style="--r:-3deg">
-          <div class="poster-top">WANTED</div>
-          <img src="art/sorenblank_Thief_Dino.png" alt="A dinosaur in a burglar mask holding a knife">
-          <div class="poster-name">"Sticky Fingers"</div>
-          <div class="poster-crime">stole the web flags</div>
-          <div class="poster-bounty">REWARD: 300 pts</div>
-        </figure>
-        <figure class="poster" style="--r:2deg">
-          <div class="poster-top">WANTED</div>
-          <img src="art/dinosaur_ninja.png" alt="A dinosaur wearing a ninja headband">
-          <div class="poster-name">"The Shadow"</div>
-          <div class="poster-crime">hid a flag in the source</div>
-          <div class="poster-bounty">REWARD: 100 pts</div>
-        </figure>
-        <figure class="poster" style="--r:-1.5deg">
-          <div class="poster-top">WANTED</div>
-          <img src="art/TerribleCodes_dino_exe.png" alt="A dinosaur in sunglasses holding a floppy disk">
-          <div class="poster-name">"dino.exe"</div>
-          <div class="poster-crime">messed with the console</div>
-          <div class="poster-bounty">REWARD: 200 pts</div>
-        </figure>
+        <div class="suspect" data-flags="2,3">
+          <figure class="poster">
+            <div class="poster-top">WANTED</div>
+            <img src="art/sorenblank_Thief_Dino.png" alt="A dinosaur in a burglar mask holding a knife">
+            <div class="poster-name">"Sticky Fingers"</div>
+            <div class="poster-crime">stole the web flags</div>
+            <div class="poster-bounty">REWARD: 300 pts</div>
+            <div class="stamp">CAUGHT</div>
+          </figure>
+          <ul class="clues hand">
+            <li data-i="2"><b>beep boop</b> <span class="pts">100</span><br>Last seen sneaking past robots.txt. Robots are awful at keeping secrets.</li>
+            <li data-i="3"><b>who goes there</b> <span class="pts">200</span><br>Convinced the site you're just a guest, using a cookie. Change its mind.</li>
+          </ul>
+        </div>
+        <div class="suspect" data-flags="0,4">
+          <figure class="poster">
+            <div class="poster-top">WANTED</div>
+            <img src="art/dinosaur_ninja.png" alt="A dinosaur wearing a ninja headband">
+            <div class="poster-name">"The Shadow"</div>
+            <div class="poster-crime">hides in plain sight</div>
+            <div class="poster-bounty">REWARD: 400 pts</div>
+            <div class="stamp">CAUGHT</div>
+          </figure>
+          <ul class="clues hand">
+            <li data-i="0"><b>view source</b> <span class="pts">100</span><br>Stashed one inside this very page. Read the source. It won't look like a flag at first.</li>
+            <li data-i="4"><b>old school</b> <span class="pts">300</span><br>Knows a cheat code from 1986. Ten buttons. It works right here.</li>
+          </ul>
+        </div>
+        <div class="suspect" data-flags="1">
+          <figure class="poster">
+            <div class="poster-top">WANTED</div>
+            <img src="art/TerribleCodes_dino_exe.png" alt="A dinosaur in sunglasses holding a floppy disk">
+            <div class="poster-name">"dino.exe"</div>
+            <div class="poster-crime">messed with the console</div>
+            <div class="poster-bounty">REWARD: 200 pts</div>
+            <div class="stamp">CAUGHT</div>
+          </figure>
+          <ul class="clues hand">
+            <li data-i="1"><b>dev tools</b> <span class="pts">200</span><br>Left a note where only developers look. Press F12 and poke around.</li>
+          </ul>
+        </div>
       </div>
-    </section>
 
-    <section id="flags" class="panel">
-      <h2 class="title">Flag drop <span class="hand note">found one? drop it here</span></h2>
-      <div class="drop">
-        <ol class="clues">
-          <li data-i="2"><b>beep boop</b> <span class="pts">100</span><br>Sticky Fingers stashed a flag where search engines are told not to look. Robots are terrible at keeping secrets.</li>
-          <li data-i="3"><b>who goes there</b> <span class="pts">200</span><br>This site thinks you're a guest. It decides that from something your browser stores and sends back. Change its mind.</li>
-          <li data-i="0"><b>the shadow</b> <span class="pts">100</span><br>The Shadow hid a flag inside this very page. Real hackers read the source. It might not look like a flag at first.</li>
-          <li data-i="1"><b>dino.exe</b> <span class="pts">200</span><br>dino.exe left a message somewhere only developers look. Open your browser's dev tools.</li>
-          <li data-i="4"><b>old school</b> <span class="pts">300</span><br>Some codes never die. This one is from 1986, has ten buttons, and works on this page.</li>
-        </ol>
-        <div class="drop-box">
-          <img src="art/Athul0491_Spy.png" alt="A sly dinosaur" class="dino">
+      <div class="turnin">
+        <img src="art/Athul0491_Spy.png" alt="A sly dinosaur" class="dino">
+        <div class="turnin-body">
+          <p class="turnin-head">Got a flag? Turn it in.</p>
           <form id="flagform" autocomplete="off">
             <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
-            <button type="submit" class="btn btn-green">Drop it</button>
+            <button type="submit" class="btn btn-green">Turn it in</button>
           </form>
           <p id="flagmsg" class="small"></p>
         </div>

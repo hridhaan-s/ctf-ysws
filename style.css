@@ -87,8 +87,9 @@ section { margin-bottom: 30px; }
 .note { font-size: 18px; color: #ffff55; text-transform: none; letter-spacing: 0; margin-left: 10px; display: inline-block; transform: rotate(-2deg); }
 
 .briefing { display: flex; gap: 26px; align-items: center; }
-.agent { flex: 0 0 250px; text-align: center; }
-.agent .dino { width: 250px; margin: 0 auto; animation: bob 4s ease-in-out infinite; }
+.agent { flex: 0 0 340px; text-align: center; }
+.agent .dino { width: 220px; }
+.agent-art > * { animation: bob 4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px) rotate(-1deg); } }
 .caption { margin: 0; font-size: 22px; color: #fff; line-height: 1.1; transform: rotate(-3deg); }
 .caption span { font-size: 16px; color: #888; }
@@ -105,18 +106,13 @@ section { margin-bottom: 30px; }
   cursor: pointer;
 }
 .typed::after { content: "\2588"; animation: blink 1s steps(2) infinite; color: #55ff55; }
-.flagwrap { margin: 0 0 26px; max-width: 640px; }
-.cloth { position: relative; }
-.cloth-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 0 rgba(0,0,0,.6)); }
-.cloth-text {
-  position: relative;
-  padding: 58px 120px 60px 40px;
-  color: #fff;
-  font: 26px/1.22 "Patrick Hand", "Comic Sans MS", cursive;
-  transform: rotate(1.5deg);
-}
-.cloth-text p { margin: 0 0 12px; }
-.cloth-text .sign { margin: 0; font-size: 28px; }
+.letter { max-width: 56ch; margin: 0 0 24px; color: #55ff55; font-size: 24px; line-height: 1.3; }
+.letter p { margin: 0 0 16px; }
+.letter .sign { font: 28px "Patrick Hand", cursive; color: #fff; margin: 0; }
+
+.agent-art { position: relative; width: 220px; margin: 0 auto 0 0; }
+.held-flag { position: absolute; left: 0; top: 0; width: 330px; height: 220px; overflow: visible; pointer-events: none; }
+.held-text { font: 24px "Patrick Hand", cursive; fill: #fff; }
 
 .brief-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
@@ -150,10 +146,43 @@ section { margin-bottom: 30px; }
 .btn-yellow:hover { color: #3a2600; filter: brightness(1.06); }
 .btn-admin { color: #fff; background: linear-gradient(#f26a7d, #c42a3f); border-color: #7a1424; }
 
-.posters { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; padding: 10px 0; }
+.posters { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; padding: 10px 0; align-items: flex-start; }
+.suspect { width: 250px; }
+.suspect:nth-child(1) .poster { --r: -3deg; }
+.suspect:nth-child(2) .poster { --r: 2deg; }
+.suspect:nth-child(3) .poster { --r: -1.5deg; }
+.stamp {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  font: bold 46px/1 Impact, "Arial Black", sans-serif;
+  letter-spacing: .06em;
+  color: #c41e1e;
+  border: 5px solid #c41e1e;
+  padding: 4px 12px;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-18deg) scale(1.8);
+  transition: opacity .2s, transform .3s cubic-bezier(.2, .8, .2, 1);
+  mix-blend-mode: multiply;
+}
+.suspect.caught .stamp { opacity: .9; transform: translate(-50%, -50%) rotate(-18deg) scale(1); }
+.clues { list-style: none; margin: 22px 0 0; padding: 0 4px; font-size: 19px; line-height: 1.2; color: #bbb; }
+.clues li { position: relative; padding: 0 0 14px 30px; }
+.clues li::before { content: "\2610"; position: absolute; left: 0; top: -2px; font-size: 22px; color: #777; }
+.clues b { color: #fff; font-weight: normal; font-size: 21px; }
+.clues .pts { color: #ffff55; }
+.clues li.got { color: #666; }
+.clues li.got b { color: #55ff55; text-decoration: line-through; }
+.clues li.got::before { content: "\2611"; color: #55ff55; }
+
+.turnin { display: flex; align-items: center; gap: 20px; max-width: 640px; margin: 18px auto 0; padding: 16px 22px; border: 1px dashed #55ff55; }
+.turnin .dino { width: 110px; flex-shrink: 0; }
+.turnin-body { flex: 1; min-width: 0; }
+.turnin-head { margin: 0 0 10px; font: 26px "Patrick Hand", cursive; color: #fff; }
+
 .poster {
   margin: 0;
-  width: 230px;
+  width: 100%;
   padding: 14px 14px 16px;
   text-align: center;
   color: #3b2a14;
@@ -181,18 +210,6 @@ section { margin-bottom: 30px; }
 .poster-name { font: 24px "Patrick Hand", cursive; color: #2a1a08; }
 .poster-crime { font: 12px Georgia, serif; font-style: italic; margin-bottom: 8px; }
 .poster-bounty { font: bold 15px Impact, "Arial Black", sans-serif; letter-spacing: .05em; color: #8b1a1a; border-top: 2px solid #4a2c0f; border-bottom: 2px solid #4a2c0f; padding: 3px 0; }
-
-.drop { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; }
-.clues { list-style: none; margin: 0; padding: 0; counter-reset: c; }
-.clues li { counter-increment: c; position: relative; padding: 10px 0 10px 44px; border-bottom: 1px dashed #222; color: #999; }
-.clues li::before { content: "[ ]"; position: absolute; left: 0; top: 10px; color: #555; }
-.clues b { color: #fff; font-weight: normal; text-transform: uppercase; letter-spacing: .04em; }
-.clues .pts { color: #ffff55; margin-left: 6px; }
-.clues li.got { color: #555; }
-.clues li.got b { color: #55ff55; text-decoration: line-through; }
-.clues li.got::before { content: "[x]"; color: #55ff55; }
-.drop-box { border: 1px solid #55ff55; padding: 16px; text-align: center; position: sticky; top: 16px; }
-.drop-box .dino { width: 150px; margin: 0 auto 10px; }
 
 .lead { max-width: 820px; color: #aaa; margin: 0 0 18px; }
 .log { display: grid; grid-template-columns: 1fr 250px; gap: 36px; align-items: start; }
@@ -258,7 +275,7 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .b-res { background: #e9e9ef; color: #333; }
 .b-res b { background: #555; color: #fff; font-size: 8px; }
 
-#flagform { display: flex; flex-direction: column; gap: 10px; }
+#flagform { display: flex; gap: 10px; }
 #flag { flex: 1; min-width: 0; font: 22px "VT323", monospace; color: #55ff55; background: #000; border: 1px solid #333; padding: 6px 8px; }
 #flag:focus { outline: none; border-color: #55ff55; }
 #flagmsg { margin: 8px 0 0; min-height: 1em; }
@@ -288,7 +305,7 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .solved-pop b { display: block; font: 26px "VT323", monospace; letter-spacing: .08em; }
 .solved-pop span { font: 19px "VT323", monospace; word-break: break-all; }
 
-.konami .agent .dino { animation: spin 1s ease-in-out; }
+.konami .agent-art > * { animation: spin 1s ease-in-out; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1000px) {
@@ -297,17 +314,17 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
   .hud { margin-left: auto; }
 }
 @media (max-width: 860px) {
-  .drop { grid-template-columns: 1fr; }
-  .drop-box { position: static; }
   .briefing { flex-direction: column; }
   .agent { flex: none; }
+  .agent-art { margin: 0 auto 0 calc(50% - 150px); }
   .log { grid-template-columns: 1fr; }
   .ticket { max-width: 280px; margin: 10px auto 0; }
   .two { grid-template-columns: 1fr; }
   .hud { gap: 12px; font-size: 11px; }
 }
 @media (max-width: 560px) {
-  .cloth-text { padding: 52px 70px 56px 26px; font-size: 22px; }
+  .turnin { flex-direction: column; text-align: center; }
+  #flagform { flex-direction: column; }
   .logo img { height: 38px; }
   .log-steps li { grid-template-columns: 1fr; gap: 6px; }
   .log-steps .dino { width: 120px; height: 90px; }
