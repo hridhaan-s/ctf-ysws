@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hack Club CTF · Build challenges, break challenges, get stuff</title>
+  <meta name="description" content="A CTF library and practice lab for Hack Clubbers. Build real challenges, log your hours, get a prize.">
+  <link rel="icon" type="image/png" href="https://assets.hackclub.com/favicons/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a href="#" class="logo"><img src="logo.png" alt="Hack Club CTF"></a>
+      <a href="#" class="btn btn-yellow btn-sm">Sign in</a>
+    </header>
+
+    <div class="shell">
+      <nav class="tabs">
+        <a href="#" class="on">Home</a>
+        <a href="#library">Library</a>
+        <a href="https://portal.ctf.hackclub.com/ctfd/">Lab</a>
+        <a href="#how">How it works</a>
+        <a href="#rules">Rules</a>
+        <a href="#faq">FAQ</a>
+        <span class="tabs-status"><b class="blink">&#9679;</b> lab online</span>
+      </nav>
+
+      <div class="inner">
+        <section class="hero">
+          <div class="hero-text">
+            <h1>Break real stuff.<br>Build real stuff.<br>Get free stuff.</h1>
+            <p>A free Hack Club program for ages 13 to 18. Build your own CTF challenges, log the hours on Hackatime, and get a prize. Every challenge you ship goes into the library, so every Hack Clubber can practise on it.</p>
+            <div class="hero-btns">
+              <a href="https://portal.ctf.hackclub.com/ctfd/" class="btn btn-green btn-lg">Enter the lab</a>
+              <a href="#how" class="btn btn-yellow">Submit a challenge</a>
+              <a href="#" class="dotted">Sign in with Hack Club</a>
+            </div>
+          </div>
+          <pre class="hero-term" aria-hidden="true"><span class="g">hacker@club</span>:<span class="b">~</span>$ nc lab.ctf.hackclub.com 1337
+Welcome to the Hack Club CTF lab.
+&gt; library: open for submissions
+&gt; categories: web crypto pwn rev forensics
+&gt; your flag: <span class="y">flag{????????????}</span>
+<span class="g">hacker@club</span>:<span class="b">~</span>$ <span class="cursor">_</span></pre>
+        </section>
+
+        <div class="hatch"></div>
+
+        <div class="cols">
+          <main class="main">
+            <section id="how">
+              <h2>How it works</h2>
+              <ol class="steps">
+                <li>
+                  <span class="num">1</span>
+                  <div>
+                    <h3>Build a challenge</h3>
+                    <p>Make something breakable: a leaky web app, a busted cipher, a binary with a bug, a pcap full of secrets. Hackatime tracks your hours while you build.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">2</span>
+                  <div>
+                    <h3>Ship it</h3>
+                    <p>Push your repo with a Dockerfile (if it needs a server), the flag, and a writeup that explains the intended solve. A reviewer plays your challenge to check it works.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="num">3</span>
+                  <div>
+                    <h3>Get your prize</h3>
+                    <p>Hit the hour goal and we ship you the prize. Your challenge goes live in the library with your name on it, and people start trying to break it.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section id="library">
+              <h2>The Library <span class="tag">preview</span></h2>
+              <p class="muted">These are example challenges to show the format. The real library fills up as Hack Clubbers ship theirs.</p>
+              <table class="grid">
+                <thead>
+                  <tr><th>Challenge</th><th>Category</th><th>Difficulty</th><th class="r">Points</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><a href="#">cookie monster</a></td><td><span class="cat web">web</span></td><td><span class="stars">&#9733;<i>&#9733;&#9733;</i></span></td><td class="r">100</td></tr>
+                  <tr><td><a href="#">caesar's revenge</a></td><td><span class="cat crypto">crypto</span></td><td><span class="stars">&#9733;<i>&#9733;&#9733;</i></span></td><td class="r">100</td></tr>
+                  <tr><td><a href="#">lost in the pcap</a></td><td><span class="cat foren">forensics</span></td><td><span class="stars">&#9733;&#9733;<i>&#9733;</i></span></td><td class="r">250</td></tr>
+                  <tr><td><a href="#">crackme_v2.exe</a></td><td><span class="cat rev">rev</span></td><td><span class="stars">&#9733;&#9733;<i>&#9733;</i></span></td><td class="r">300</td></tr>
+                  <tr><td><a href="#">overflowing orpheus</a></td><td><span class="cat pwn">pwn</span></td><td><span class="stars">&#9733;&#9733;&#9733;</span></td><td class="r">500</td></tr>
+                  <tr class="yours"><td colspan="4"><a href="#how">+ your challenge here</a></td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="rules">
+              <h2>Ground rules</h2>
+              <ul class="rules">
+                <li><b>Only hack the lab.</b> Everything here is built to be broken. Real websites, school networks and other people's stuff are off limits, always.</li>
+                <li><b>No flag sharing.</b> Hints in #ctf are cool. Pasting flags is not.</li>
+                <li><b>Your challenge has to be solvable.</b> If the reviewer can't solve it from your writeup, it goes back to you.</li>
+                <li><b>Don't attack the infrastructure.</b> Break the challenges, not the CTFd box they run on. Found a real bug in the platform? Tell us in #ctf.</li>
+              </ul>
+            </section>
+
+            <section id="faq">
+              <h2>FAQ</h2>
+              <details>
+                <summary>Who can join?</summary>
+                <p>Any Hack Clubber aged 13 to 18. Total beginner? Start in the lab and solve a few easy ones before you build.</p>
+              </details>
+              <details>
+                <summary>What counts as a challenge?</summary>
+                <p>Web, crypto, pwn, reverse engineering, forensics or OSINT. It needs a flag in the format <code>flag{...}</code>, a writeup, and a Dockerfile if it runs as a server.</p>
+              </details>
+              <details>
+                <summary>What time counts?</summary>
+                <p>Time Hackatime logs on your challenge repo: writing the vulnerable app, the solve script and the writeup.</p>
+              </details>
+              <details>
+                <summary>What's the prize?</summary>
+                <p>A fixed prize once you hit the hour goal. Details are dropping soon, so keep an eye on #ctf.</p>
+              </details>
+              <details>
+                <summary>Can I use AI?</summary>
+                <p>Use it to learn, but the challenge and the writeup have to be yours. Reviewers can tell, and you won't learn to hack by letting a robot do it.</p>
+              </details>
+              <details>
+                <summary>Is this legal?</summary>
+                <p>Yes, because everything in the lab is built to be attacked and you have permission to attack it. The same tricks on a real site without permission are illegal. Don't.</p>
+              </details>
+            </section>
+          </main>
+
+          <aside class="side">
+            <div class="box">
+              <div class="box-head">The deal</div>
+              <div class="box-body deal">
+                <div class="deal-big">10 hrs</div>
+                <div class="deal-arrow">&#8595;</div>
+                <div class="deal-big gold">1 prize</div>
+                <p class="muted small">Fixed prize, no grind tiers. Ship a challenge, hit the hours, get the thing.</p>
+                <div class="meter"><span style="width:0%"></span></div>
+                <p class="small center">0 / 10 hrs <a href="#">sign in</a> to track</p>
+              </div>
+            </div>
+
+            <div class="box" id="warmup" data-x="ZmxhZ3t2aWV3X3NvdXJjZV9pc19hX2hhY2tlcl9tb3ZlfQ==">
+              <div class="box-head red">Warmup challenge</div>
+              <div class="box-body">
+                <p class="small">The flag is hidden somewhere on this page. Real hackers read the source.</p>
+                <form id="flagform" autocomplete="off">
+                  <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
+                  <button type="submit" class="btn btn-green btn-sm">Submit</button>
+                </form>
+                <p id="flagmsg" class="small"></p>
+              </div>
+            </div>
+
+            <div class="box">
+              <div class="box-head blue">Categories</div>
+              <div class="box-body">
+                <ul class="catlist">
+                  <li><span class="cat web">web</span> break websites</li>
+                  <li><span class="cat crypto">crypto</span> crack ciphers</li>
+                  <li><span class="cat pwn">pwn</span> smash binaries</li>
+                  <li><span class="cat rev">rev</span> take apart programs</li>
+                  <li><span class="cat foren">forensics</span> dig through files</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="box">
+              <div class="box-head">Hang out</div>
+              <div class="box-body">
+                <p class="small">Stuck? Want hints? Showing off a solve? Come to <a href="https://app.slack.com/client/T0266FRGM/C76JMB0DC/">#ctf</a> on the Hack Club Slack.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <div class="badges">
+          <span class="b88 b-hc"><b>HACK</b>CLUB</span>
+          <span class="b88 b-ctfd"><b>CTFd</b>inside</span>
+          <span class="b88 b-flag"><b>flag{</b>valid}</span>
+          <span class="b88 b-res"><b>1024x768</b>best viewed</span>
+        </div>
+        <p>Made by Hack Clubbers, for Hack Clubbers. Only hack what you're allowed to hack.</p>
+      </footer>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
