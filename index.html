@@ -6,6 +6,8 @@
   <title>Hack Club CTF · Build challenges, break challenges, get stuff</title>
   <meta name="description" content="A CTF library and practice lab for Hack Clubbers. Build real challenges, log your hours, get a prize.">
   <link rel="icon" type="image/png" href="https://assets.hackclub.com/favicons/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +32,7 @@
       <div class="inner">
         <section class="hero">
           <div class="hero-text">
-            <h1><span class="glitch" data-text="Break real stuff.">Break real stuff.</span><br>Build real stuff.<br>Get free stuff.</h1>
+            <h1><span class="glitch" data-text="Break real stuff.">Break real stuff.</span><br>Build real stuff.<br><span class="scribble">Get free stuff.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C40 3 80 12 120 6 S180 4 197 8" fill="none" stroke="#f1c40f" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
             <p>A free Hack Club program for ages 13 to 18. Build your own CTF challenges, log the hours on Hackatime, and get a prize. Every challenge you ship goes into the library, so every Hack Clubber can practise on it.</p>
             <div class="hero-btns">
               <a href="https://portal.ctf.hackclub.com/ctfd/" class="btn btn-green btn-lg">Enter the lab</a>
@@ -38,12 +40,85 @@
               <a href="#" class="dotted">Sign in with Hack Club</a>
             </div>
           </div>
-          <pre class="hero-term" aria-hidden="true"><span class="g">hacker@club</span>:<span class="b">~</span>$ nc lab.ctf.hackclub.com 1337
-Welcome to the Hack Club CTF lab.
-&gt; library: open for submissions
-&gt; categories: web crypto pwn rev forensics
-&gt; your flag: <span class="y">flag{????????????}</span>
-<span class="g">hacker@club</span>:<span class="b">~</span>$ <span class="cursor">_</span></pre>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+                  <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+                </filter>
+              </defs>
+              <g filter="url(#wob)" fill="none" stroke="#f2f2f2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 242 C80 238 140 245 210 241 S340 238 402 243" />
+                <path d="M40 252 h20 M90 254 h12 M300 253 h26 M360 251 h10" stroke="#444" />
+
+                <g class="lock">
+                  <path d="M38 118 v-16 a16 16 0 0 1 32 0 v4" stroke="#f1c40f" />
+                  <rect x="30" y="118" width="46" height="36" rx="5" fill="#0b0b0b" stroke="#f1c40f" />
+                  <path d="M53 130 v10" stroke="#f1c40f" />
+                  <path d="M44 124 l6 8 -4 6 6 10" stroke="#ec3750" stroke-width="2" />
+                </g>
+                <g class="key" transform="rotate(-25 70 185)">
+                  <circle cx="58" cy="185" r="8" stroke="#f1c40f" />
+                  <path d="M66 185 h26 M84 185 v6 M90 185 v5" stroke="#f1c40f" />
+                </g>
+
+                <path d="M110 216 C80 222 58 214 46 196 C60 226 92 236 116 232" fill="#0b0b0b" />
+                <path d="M142 140 C110 150 98 190 106 222 C110 240 198 241 208 228 C218 210 214 168 196 148" fill="#0b0b0b" />
+                <path d="M130 158 l-12 -2 6 10 M118 178 l-12 0 8 9 M112 199 l-12 2 9 7" stroke="#ec3750" fill="#ec3750" />
+                <path d="M134 126 C129 90 160 77 186 84 C212 90 224 108 219 126 C215 141 195 149 175 148 C155 148 139 141 134 126 Z" fill="#0b0b0b" />
+                <path d="M150 88 l-2 -12 10 7 M164 82 l2 -12 7 10" stroke="#ec3750" fill="#ec3750" />
+                <g class="eye">
+                  <circle cx="186" cy="108" r="7" fill="#f2f2f2" stroke="none" />
+                  <circle cx="188" cy="108" r="3.6" fill="#000" stroke="none" />
+                  <circle cx="189.5" cy="106" r="1.2" fill="#fff" stroke="none" />
+                </g>
+                <ellipse cx="200" cy="128" rx="6" ry="3" fill="#ec3750" stroke="none" opacity=".75" />
+                <path d="M201 135 Q207 140 213 133" />
+                <path d="M210 102 l3 -2" stroke-width="2" />
+                <path d="M196 176 C210 188 214 204 212 224" />
+                <circle cx="212" cy="227" r="4" fill="#0b0b0b" />
+                <path d="M150 238 c0 -8 14 -8 14 0 M178 238 c0 -8 14 -8 14 0" />
+
+                <path d="M214 158 L292 154 L295 230 L216 233 Z" fill="#050505" />
+                <path d="M200 233 L304 229 L314 240 L192 242 Z" fill="#0b0b0b" />
+
+                <path d="M326 240 V88" stroke-width="3" />
+                <path d="M312 241 C318 233 334 233 340 241" />
+                <g class="flag">
+                  <path d="M327 90 C344 82 360 98 382 89 L384 126 C362 135 346 118 328 125 Z" fill="#ec3750" stroke="#ec3750" />
+                </g>
+
+                <g class="bug">
+                  <ellipse cx="372" cy="226" rx="10" ry="7" fill="#0b0b0b" stroke="#33d6a6" />
+                  <path d="M372 219 v14 M364 222 l-6 -4 M364 230 l-6 4 M380 222 l6 -4 M380 230 l6 4 M368 219 l-3 -6 M376 219 l3 -6" stroke="#33d6a6" stroke-width="2" />
+                </g>
+                <path d="M392 200 C398 188 390 180 384 186" stroke="#666" stroke-width="1.8" />
+                <path d="M386 190 l-3 -5 6 1" stroke="#666" stroke-width="1.8" />
+
+                <path d="M150 20 C150 10 252 8 254 20 L254 52 C254 62 196 62 186 62 L176 74 L174 62 C156 62 150 60 150 50 Z" fill="#0b0b0b" />
+              </g>
+
+              <g class="spark" fill="#f1c40f">
+                <path d="M290 40 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
+                <path d="M110 60 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" />
+                <path d="M396 60 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" />
+                <path d="M30 210 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" />
+              </g>
+
+              <g font-family="'Patrick Hand', 'Comic Sans MS', cursive" text-anchor="middle">
+                <text x="202" y="44" font-size="19" fill="#f2f2f2">hehe, pwned :3</text>
+                <text x="355" y="113" font-size="16" fill="#fff" transform="rotate(-4 355 113)">flag{}</text>
+                <text x="372" y="208" font-size="13" fill="#666" transform="rotate(8 372 208)">bug!</text>
+              </g>
+              <g font-family="'Lucida Console', monospace" font-size="9" fill="#33d6a6">
+                <text x="224" y="176" transform="rotate(-2 224 176)">$ ./exploit</text>
+                <text x="225" y="192" transform="rotate(-2 225 192)" fill="#888">[+] shell!</text>
+                <text x="226" y="208" transform="rotate(-2 226 208)" fill="#f1c40f">flag{...}</text>
+                <text x="227" y="223" transform="rotate(-2 227 223)" class="cursor">_</text>
+              </g>
+            </svg>
+          </div>
         </section>
 
         <hr class="rule">
