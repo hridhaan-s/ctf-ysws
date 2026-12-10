@@ -166,14 +166,15 @@ section { margin-bottom: 30px; }
   mix-blend-mode: multiply;
 }
 .suspect.caught .stamp { opacity: .9; transform: translate(-50%, -50%) rotate(-18deg) scale(1); }
-.clues { list-style: none; margin: 22px 0 0; padding: 0 4px; font-size: 19px; line-height: 1.2; color: #bbb; }
-.clues li { position: relative; padding: 0 0 14px 30px; }
-.clues li::before { content: "\2610"; position: absolute; left: 0; top: -2px; font-size: 22px; color: #777; }
-.clues b { color: #fff; font-weight: normal; font-size: 21px; }
-.clues .pts { color: #ffff55; }
-.clues li.got { color: #666; }
-.clues li.got b { color: #55ff55; text-decoration: line-through; }
-.clues li.got::before { content: "\2611"; color: #55ff55; }
+.seen { margin: 12px 0 6px; font: italic 13px Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: #6b5636; }
+.clues { list-style: none; margin: 0; padding: 0; text-align: left; font-size: 18px; line-height: 1.15; color: #4a3520; }
+.clues li { position: relative; padding: 8px 0 8px 26px; border-top: 1px dashed rgba(74, 44, 15, .35); }
+.clues li::before { content: "\2610"; position: absolute; left: 0; top: 6px; font-size: 21px; color: #6b5636; }
+.clues b { color: #2a1a08; font-weight: normal; font-size: 20px; }
+.clues .pts { color: #8b1a1a; }
+.clues li.got { color: #8a7a60; }
+.clues li.got b { color: #1d7a2e; text-decoration: line-through; }
+.clues li.got::before { content: "\2611"; color: #1d7a2e; }
 
 .turnin { display: flex; align-items: center; gap: 20px; max-width: 640px; margin: 0 auto; padding: 16px 22px; border: 1px dashed #55ff55; }
 .turnin .dino { width: 110px; flex-shrink: 0; }
