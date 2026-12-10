@@ -114,23 +114,32 @@ section { margin-bottom: 30px; }
 
 .btn {
   display: inline-block;
-  font: 20px "VT323", monospace;
+  font: bold 14px "Trebuchet MS", Verdana, sans-serif;
   text-decoration: none;
   padding: 8px 16px;
-  border-radius: 0;
+  border-radius: 3px;
+  border: 1px solid;
   cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: .04em;
 }
 .btn:active { transform: translateY(1px); }
-.btn-lg { font-size: 26px; padding: 8px 24px; }
-.btn-sm { font-size: 18px; padding: 2px 10px; }
-.btn-green { color: #000; background: #55ff55; border: 2px solid #000; box-shadow: 4px 4px 0 #00aa00; }
-.btn-green:hover { color: #000; background: #aaffaa; }
-.btn-yellow { color: #000; background: #ffff55; border: 2px solid #000; box-shadow: 4px 4px 0 #aa5500; }
-.btn-yellow:hover { color: #000; background: #ffffaa; }
-.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #000; }
-.btn-admin { color: #fff; background: #aa0000; border: 2px solid #000; box-shadow: 4px 4px 0 #550000; font-family: "VT323", monospace; }
+.btn-lg { font-size: 17px; padding: 12px 26px; }
+.btn-sm { font-size: 12px; padding: 4px 10px; }
+.btn-green {
+  color: #fff;
+  background: linear-gradient(#5be0b6, #33d6a6 50%, #22b386 51%, #1c9a73);
+  border-color: #0f6b4f;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.35);
+  box-shadow: 0 1px 0 rgba(255,255,255,.45) inset;
+}
+.btn-green:hover { color: #fff; filter: brightness(1.08); }
+.btn-yellow {
+  color: #3a2600;
+  background: linear-gradient(#ffe680, #f9d23c 50%, #f1bc12 51%, #e0a800);
+  border-color: #a07400;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset;
+}
+.btn-yellow:hover { color: #3a2600; filter: brightness(1.06); }
+.btn-admin { color: #fff; background: linear-gradient(#f26a7d, #c42a3f); border-color: #7a1424; }
 
 .posters { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; padding: 10px 0; }
 .poster {
