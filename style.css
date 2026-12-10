@@ -504,64 +504,6 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .letter .sign { margin: 6px 0 0; font: 30px "Patrick Hand", cursive; color: #ec3750; text-align: right; transform: rotate(-3deg); }
 html, body { overflow-x: clip; }
 
-.splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: #ec3750; overflow: hidden; }
-.in .splash { display: none; }
-.splashing, .splashing body { overflow: hidden; }
-.gate { position: absolute; inset: 0; color: #fff; }
-.gate-scrawl { position: absolute; left: 7vw; top: 9vh; margin: 0; font: clamp(34px, 5vw, 64px) "Patrick Hand", cursive; color: #fff; transform: rotate(-6deg); }
-.gate-art { position: absolute; left: 5vw; top: 21vh; width: min(84vw, 125vh, 1150px); margin: 0; transform: rotate(-3deg); }
-.gate-art img { display: block; width: 100%; height: auto; filter: drop-shadow(8px 10px 0 #000); }
-.gate-q { position: absolute; right: 4vw; top: 16vh; font: clamp(60px, 10vw, 150px)/1 "Patrick Hand", cursive; color: #fff; transform: rotate(12deg); }
-.gate-dino { position: absolute; left: 8vw; bottom: 3vh; width: clamp(130px, 15vw, 210px); mix-blend-mode: multiply; transform: rotate(-4deg); }
-.gate-arrow { position: absolute; right: calc(6vw + 300px); bottom: 15vh; width: 190px; height: 104px; }
-.gate-go { position: absolute; right: 6vw; bottom: 9vh; text-align: center; }
-.gate-btn {
-  padding: 16px 30px 14px;
-  font: 40px/1 "Patrick Hand", cursive;
-  color: #fff;
-  background: #000;
-  border: 0;
-  clip-path: polygon(0 6%, 4% 0, 30% 5%, 60% 0, 96% 4%, 100% 0, 98% 50%, 100% 96%, 70% 100%, 40% 95%, 8% 100%, 0 94%, 2% 50%);
-  transform: rotate(-3deg);
-  cursor: pointer;
-  transition: transform .14s cubic-bezier(.2, .8, .2, 1), color .14s;
-}
-.gate-btn:hover, .gate-btn:focus-visible { color: #ffff55; transform: rotate(-1deg) scale(1.05); outline: none; }
-.gate-btn:focus-visible { box-shadow: 0 0 0 4px #fff; }
-.gate-btn:active { transform: rotate(-3deg) scale(.97); }
-.gate-hint { margin: 10px 0 0; font: 22px "Patrick Hand", cursive; color: #1a0006; transform: rotate(-2deg); }
-@media (max-width: 700px) {
-  .gate-scrawl { top: 12vh; }
-  .gate-art { top: 22vh; left: 3vw; width: 94vw; }
-  .gate-q { top: 44vh; right: 6vw; }
-  .gate-arrow { display: none; }
-  .gate-go { left: 0; right: 0; bottom: 22vh; }
-  .gate-dino { left: 5vw; bottom: 3vh; }
-  .gate-btn { font-size: 32px; }
-}
-.term { position: absolute; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; }
-.term[hidden] { display: none; }
-.term-out { width: min(760px, 92vw); margin: 0; font: 26px/1.35 "VT323", monospace; color: #55ff55; white-space: pre-wrap; }
-.term-out .r { color: #ff5555; }
-.term-out .y { color: #ffff55; }
-.term-out .w { color: #fff; }
-.granted { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(0,0,0,.93); font: 64px/1 "Press Start 2P", monospace; color: #55ff55; text-shadow: 0 0 0 #55ff55, 5px 5px 0 #0a5a0a; animation: granted-in .3s cubic-bezier(.2, .8, .2, 1); }
-.granted[hidden] { display: none; }
-.granted span:last-child { color: #fff; }
-@keyframes granted-in { from { transform: scale(1.6); opacity: 0; } }
-.shake { animation: shake .4s steps(2) 2; }
-@keyframes shake { 0% { transform: translate(0, 0); } 25% { transform: translate(-8px, 5px); } 50% { transform: translate(7px, -6px); } 75% { transform: translate(-5px, -4px); } 100% { transform: translate(6px, 6px); } }
-.splash-skip { position: absolute; right: 18px; bottom: 16px; z-index: 4; padding: 4px 10px; font: 22px "VT323", monospace; color: rgba(255,255,255,.8); background: none; border: 0; cursor: pointer; }
-.splash-skip:hover, .splash-skip:focus-visible { color: #fff; text-decoration: underline; }
-.wipe { position: absolute; inset: 0; z-index: 5; background: #ec3750; transform: translateY(100%); pointer-events: none; }
-.wipe.go { animation: wipe .7s cubic-bezier(.7, 0, .3, 1) forwards; }
-@keyframes wipe { 0% { transform: translateY(100%); } 45% { transform: translateY(0); } 55% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
-.splash.leaving { background: transparent; }
-.splash.leaving .term, .splash.leaving .gate, .splash.leaving .splash-skip { visibility: hidden; }
-@media (max-width: 700px) {
-  .term-out { font-size: 19px; }
-  .granted { font-size: 30px; }
-}
 
 @media (max-width: 560px) { .soon-title { font-size: 24px; } }
 

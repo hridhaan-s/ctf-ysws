@@ -9,29 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Press+Start+2P&family=VT323&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script>try { if (/[?&]splash\b/.test(location.search)) sessionStorage.removeItem("hcctf-in"); if (sessionStorage.getItem("hcctf-in")) document.documentElement.classList.add("in"); else document.documentElement.classList.add("splashing"); } catch (e) {}</script>
-  <noscript><style>.splash { display: none; }</style></noscript>
 </head>
 <body>
-  <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="gate" id="gate">
-      <p class="gate-scrawl">so you wanna...</p>
-      <h1 class="gate-art" id="gate-title"><img src="art/be-a-real-hacker-light.png" alt="So you wanna be a real hacker?"></h1>
-      <span class="gate-q" aria-hidden="true">???</span>
-      <img src="art/sorenblank_Thief_Dino.png" alt="" class="gate-dino">
-      <svg class="gate-arrow" viewBox="0 0 220 120" aria-hidden="true"><path d="M8 20 C70 6 150 18 180 70 M160 66 L182 74 L186 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="gate-go">
-        <button type="button" class="gate-btn" id="gate-btn">start hacking &rarr;</button>
-        <p class="gate-hint">(turn your sound up)</p>
-      </div>
-    </div>
-    <div class="term" id="term" hidden>
-      <pre class="term-out" id="term-out" aria-live="polite"></pre>
-      <div class="granted" id="granted" hidden><span>ACCESS</span><span>GRANTED</span></div>
-    </div>
-    <button type="button" class="splash-skip" id="splash-skip">skip &rsaquo;</button>
-    <div class="wipe" id="wipe"></div>
-  </div>
   <div class="page">
     <header class="top">
       <a href="#" class="logo"><img src="logo.png" alt="Hack Club CTF"></a>
