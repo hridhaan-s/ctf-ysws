@@ -175,7 +175,7 @@ section { margin-bottom: 30px; }
 .clues li.got b { color: #55ff55; text-decoration: line-through; }
 .clues li.got::before { content: "\2611"; color: #55ff55; }
 
-.turnin { display: flex; align-items: center; gap: 20px; max-width: 640px; margin: 18px auto 0; padding: 16px 22px; border: 1px dashed #55ff55; }
+.turnin { display: flex; align-items: center; gap: 20px; max-width: 640px; margin: 0 auto; padding: 16px 22px; border: 1px dashed #55ff55; }
 .turnin .dino { width: 110px; flex-shrink: 0; }
 .turnin-body { flex: 1; min-width: 0; }
 .turnin-head { margin: 0 0 10px; font: 26px "Patrick Hand", cursive; color: #fff; }
@@ -247,6 +247,22 @@ section { margin-bottom: 30px; }
 .ship span { color: #999; font-size: 18px; }
 .split { display: grid; grid-template-columns: 1fr 170px; gap: 24px; align-items: center; }
 .split .dino { width: 170px; }
+
+.hints { border: 0; max-width: 900px; margin: 18px auto 0; }
+.hints > summary {
+  justify-content: center;
+  gap: 10px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 6px 16px;
+  font: 24px "Patrick Hand", cursive;
+  color: #ffff55;
+  border-bottom: 1px dashed #ffff55;
+}
+.hints > summary::after { content: "\25BE"; font: inherit; color: inherit; transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.hints[open] > summary::after { content: "\25BE"; transform: rotate(180deg); color: inherit; }
+.hints > summary:hover { color: #ffffaa; }
+.hints .posters { margin-top: 20px; }
 
 details { border-bottom: 1px solid #1a1a1a; }
 summary { list-style: none; cursor: pointer; padding: 6px 0; color: #55ffff; display: flex; justify-content: space-between; }
