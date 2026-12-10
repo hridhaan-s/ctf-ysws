@@ -423,6 +423,35 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .sig span { color: #444; }
 .sig em { font-style: normal; color: #ec3750; }
 .sig a { color: #ec3750; }
+.credit { position: relative; display: inline-block; margin: 6px 0 4px; }
+.credit-btn { background: none; border: 0; padding: 2px 4px; font: 21px "Patrick Hand", cursive; color: #ffff55; border-bottom: 1px dashed #ffff55; cursor: help; }
+.credit-note {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  width: 280px;
+  padding: 22px 22px 16px;
+  text-align: left;
+  color: #22306a;
+  font: 20px/1.25 "Patrick Hand", cursive;
+  background: #fff7b0;
+  box-shadow: 0 10px 24px rgba(0,0,0,.7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px) rotate(-2deg);
+  transition: opacity .18s cubic-bezier(.2, .8, .2, 1), transform .18s cubic-bezier(.2, .8, .2, 1), visibility .18s;
+  z-index: 20;
+}
+.credit:hover .credit-note, .credit:focus-within .credit-note { opacity: 1; visibility: visible; transform: translate(-50%, 0) rotate(-2deg); }
+.credit-note .tape { left: 50%; top: -12px; width: 80px; margin-left: -40px; transform: rotate(3deg); }
+.cn-head { margin: 0 0 6px; font-size: 24px; color: #c41e3a; }
+.credit-note ul { list-style: none; margin: 0; padding: 0; }
+.credit-note li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed rgba(34, 48, 106, .25); padding: 2px 0; }
+.credit-note li span { color: #7a6a3a; font-size: 17px; }
+.cn-foot { margin: 8px 0 0; font-size: 17px; color: #7a6a3a; }
+.cn-foot a { color: #22306a; }
+@media (prefers-reduced-motion: reduce) { .credit-note { transition: none; } }
+
 @media (max-width: 560px) { .band { margin: 30px -16px; } .doc-h { font-size: 26px; } }
 
 @media (prefers-reduced-motion: reduce) { .hero-cmd::after { animation: none; } }
