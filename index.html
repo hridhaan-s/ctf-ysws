@@ -34,22 +34,16 @@
         <p class="hand caption">agent orpheus<br><span>(that's her hat)</span></p>
       </div>
       <div class="brief">
-        <pre class="typed" id="typed" data-text="Agent,
-
-When people hear &quot;Hack Club&quot;, they think we hack. Do we? Honestly... not yet.
-
-That changes tonight. The Raptor Gang broke in and stole every flag we had. They hid them all over this site, and they're pretty sure nobody here can find them.
-
-So let's prove them wrong. That's what a CTF is (Capture The Flag): you break into stuff that was built to be broken, and grab the flag hidden inside.
-
-Here's the plan:
-1. Find the 5 flags hidden on this site.
-2. Build your own challenge to catch the next thief.
-3. Ship it, and we'll ship you a prize.
-
-This message won't self-destruct. We tried. Couldn't figure it out.
-
-- Orpheus"></pre>
+        <div class="flagwrap">
+          <div class="pole" aria-hidden="true"></div>
+          <div class="flag">
+            <div class="cloth">
+              <p>When people hear "Hack Club", they think we hack. Do we? Honestly... not yet. That changes now.</p>
+              <p>This is a CTF: Capture The Flag. You break into stuff that was built to be broken and grab the flag hidden inside. Find the 5 flags on this site, then build your own challenge and we'll ship you a prize.</p>
+              <p class="sign">- Orpheus</p>
+            </div>
+          </div>
+        </div>
         <div class="brief-btns">
           <a href="#flags" class="btn btn-green btn-lg">Accept mission</a>
           <a href="#build" class="btn btn-yellow">I want to build</a>
@@ -185,6 +179,17 @@ This message won't self-destruct. We tried. Couldn't figure it out.
     <img src="art/Athul0491_Spy.png" alt="">
     <div><b>FLAG CAPTURED</b><span id="poptext"></span></div>
   </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="wave" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" x="-0.05" y="-0.15" width="1.1" height="1.3" color-interpolation-filters="sRGB">
+      <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='10'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' x2='400' spreadMethod='repeat'%3E%3Cstop offset='0' stop-color='rgb(0,128,0)'/%3E%3Cstop offset='.5' stop-color='rgb(255,128,0)'/%3E%3Cstop offset='1' stop-color='rgb(0,128,0)'/%3E%3C/linearGradient%3E%3Crect width='1600' height='10' fill='url(%23g)'/%3E%3C/svg%3E" x="-0.45" y="-0.3" width="1.6" height="1.6" preserveAspectRatio="none" result="wave">
+        <animate attributeName="x" from="-0.45" to="-0.05" dur="2.6s" repeatCount="indefinite"/>
+      </feImage>
+      <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='10' preserveAspectRatio='none'%3E%3ClinearGradient id='m'%3E%3Cstop offset='0' stop-color='%23333'/%3E%3Cstop offset='.35' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Crect width='100' height='10' fill='url(%23m)'/%3E%3C/svg%3E" x="-0.1" y="-0.3" width="1.2" height="1.6" preserveAspectRatio="none" result="mask"/>
+      <feComposite in="wave" in2="mask" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="0.03" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+  </svg>
 
   <div id="x" hidden data-x="ZmxhZ3t2aWV3X3NvdXJjZV9pc19hX2hhY2tlcl9tb3ZlfQ=="></div>
   <script src="app.js"></script>

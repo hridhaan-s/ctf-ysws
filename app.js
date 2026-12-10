@@ -67,22 +67,6 @@ render();
   pop("FLAG CAPTURED", found.length === 5 ? "All 5 back. The Raptor Gang is finished. Now go build a trap." : `+${points[i]} pts. ${5 - found.length} to go.`);
 });
 
-const typed = $("typed");
-const fullText = typed.dataset.text;
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  typed.textContent = fullText;
-} else {
-  let n = 0;
-  const tick = () => {
-    n += 2;
-    typed.textContent = fullText.slice(0, n);
-    if (n < fullText.length) setTimeout(tick, 18);
-    else typed.classList.add("done");
-  };
-  typed.addEventListener("click", () => { n = fullText.length; });
-  setTimeout(tick, 400);
-}
-
 console.log("%c HACK CLUB CTF ", "background:#ec3750;color:#fff;font:bold 20px monospace;padding:4px 8px");
 console.log("%cdino.exe was here. he left this behind:", "color:#33d6a6;font:14px monospace");
 console.log("%c" + reveal("9VGbvNnbvN2XlhGdft2Ylh2YfNXehdHbht3ZhxmZ"), "color:#f1c40f;font:bold 14px monospace");
