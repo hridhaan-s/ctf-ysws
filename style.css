@@ -438,6 +438,8 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .band i { font-style: normal; color: #ec3750; }
 .hero-sub .tag { color: #ec3750; }
 .hero-sub .cm { color: #666; }
+.hero-sub .ast { color: #ffff55; font-size: 20px; }
+.hero-sub .aside { display: block; margin: 6px 0 0 18px; font: 20px "Patrick Hand", cursive; color: #ffff55; transform: rotate(-1.5deg); transform-origin: left; }
 .sig { font: 22px "VT323", monospace; color: #888; }
 .sig span { color: #444; }
 .sig em { font-style: normal; color: #ec3750; }
