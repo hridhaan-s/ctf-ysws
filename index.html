@@ -25,7 +25,7 @@
     <nav class="bar">
       <a href="#briefing" class="on">Briefing</a>
       <a href="#wanted">Most wanted</a>
-      <a href="#board">Board</a>
+      <a href="#flags">Flag drop</a>
       <a href="#build">Build a trap</a>
       <a href="#rules">Rules</a>
       <a href="#faq">FAQ</a>
@@ -41,21 +41,22 @@
         <div class="brief-head"><span class="stamp">TOP SECRET</span> mission briefing #001</div>
         <pre class="typed" id="typed" data-text="Agent,
 
-Last night the Raptor Gang broke into Hack Club
-and stole every flag we had. They hid them all
-over this site, and they think nobody can find them.
+When people hear &quot;Hack Club&quot;, they think we hack. Do we? Honestly... not yet.
 
-Your mission:
-  1. Get the flags back.
-  2. Build a trap (a challenge) to catch the next one.
-  3. Ship it. We send you a prize.
+That changes tonight. The Raptor Gang broke in and stole every flag we had. They hid them all over this site, and they're pretty sure nobody here can find them.
 
-Good luck. This message will not self-destruct,
-we couldn't figure out how.
+So let's prove them wrong. That's what a CTF is (Capture The Flag): you break into stuff that was built to be broken, and grab the flag hidden inside.
+
+Here's the plan:
+1. Find the 5 flags hidden on this site.
+2. Build your own challenge to catch the next thief.
+3. Ship it, and we'll ship you a prize.
+
+This message won't self-destruct. We tried. Couldn't figure it out.
 
 - Orpheus"></pre>
         <div class="brief-btns">
-          <a href="#board" class="btn btn-green btn-lg">Accept mission</a>
+          <a href="#flags" class="btn btn-green btn-lg">Accept mission</a>
           <a href="#build" class="btn btn-yellow">I want to build</a>
         </div>
       </div>
@@ -88,43 +89,63 @@ we couldn't figure out how.
       </div>
     </section>
 
-    <section id="board" class="panel">
-      <h2 class="title">The board <span class="hand note">click a tile to play</span></h2>
-      <div class="board" id="boardgrid"></div>
-      <p class="legend">
-        <span><i class="sw sw-open"></i> playable</span>
-        <span><i class="sw sw-done"></i> solved</span>
-        <span><i class="sw sw-lock"></i> unclaimed: nobody has built it yet. <a href="#build">That could be you.</a></span>
-      </p>
+    <section id="flags" class="panel">
+      <h2 class="title">Flag drop <span class="hand note">found one? drop it here</span></h2>
+      <div class="drop">
+        <ol class="clues">
+          <li data-i="2"><b>beep boop</b> <span class="pts">100</span><br>Sticky Fingers stashed a flag where search engines are told not to look. Robots are terrible at keeping secrets.</li>
+          <li data-i="3"><b>who goes there</b> <span class="pts">200</span><br>This site thinks you're a guest. It decides that from something your browser stores and sends back. Change its mind.</li>
+          <li data-i="0"><b>the shadow</b> <span class="pts">100</span><br>The Shadow hid a flag inside this very page. Real hackers read the source. It might not look like a flag at first.</li>
+          <li data-i="1"><b>dino.exe</b> <span class="pts">200</span><br>dino.exe left a message somewhere only developers look. Open your browser's dev tools.</li>
+          <li data-i="4"><b>old school</b> <span class="pts">300</span><br>Some codes never die. This one is from 1986, has ten buttons, and works on this page.</li>
+        </ol>
+        <div class="drop-box">
+          <img src="art/Athul0491_Spy.png" alt="A sly dinosaur" class="dino">
+          <form id="flagform" autocomplete="off">
+            <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
+            <button type="submit" class="btn btn-green">Drop it</button>
+          </form>
+          <p id="flagmsg" class="small"></p>
+        </div>
+      </div>
     </section>
 
     <section id="build">
       <h2 class="title">Build a trap, get a prize</h2>
-      <p class="lead">Every grey tile on the board is waiting for a builder. Make a challenge, log your hours on Hackatime, and once you hit the goal, we ship you a prize. Your trap goes on the board with your name on it, for every Hack Clubber to try.</p>
-      <div class="steps">
-        <div class="step">
-          <img src="art/J_Meow_terminal_dino.png" alt="A dinosaur with a terminal prompt on its face" class="dino">
-          <h3><span class="n">1</span> Build it</h3>
-          <p>A leaky web app, a busted cipher, a buggy binary, a pcap full of secrets. Hackatime tracks your hours.</p>
-        </div>
-        <div class="step">
-          <img src="art/orpheus-fixing-bugs.png" alt="A dinosaur saying it's going to fix the bug" class="dino">
-          <h3><span class="n">2</span> Ship it</h3>
-          <p>Push your repo with the flag, a writeup, and a Dockerfile if it needs a server. A reviewer plays it to make sure it works.</p>
-        </div>
-        <div class="step">
-          <img src="art/creator-aditya-dino-hackerboi.png" alt="A smiling dinosaur giving a thumbs up" class="dino">
-          <h3><span class="n">3</span> Get the prize</h3>
-          <p>Hit the hours, pass review, get the prize. Then watch people try to break your trap.</p>
-        </div>
-        <div class="deal">
-          <div class="deal-top">the deal</div>
-          <div class="deal-big">10 hrs</div>
-          <div class="deal-arrow">&darr;</div>
-          <div class="deal-big gold">1 prize</div>
-          <p>Fixed prize. No tiers, no grind.</p>
+      <p class="lead">Found the flags? Now make your own. Build a challenge, log your hours on Hackatime, and once you hit the goal, we ship you a prize. Your trap goes into the CTFd lab with your name on it, for every Hack Clubber to try.</p>
+      <div class="log">
+        <ol class="log-steps">
+          <li>
+            <img src="art/J_Meow_terminal_dino.png" alt="A dinosaur with a terminal prompt on its face" class="dino">
+            <div>
+              <h3><span class="n">01</span> Build it</h3>
+              <p>A leaky web app, a busted cipher, a buggy binary, a pcap full of secrets. Hackatime tracks your hours while you work.</p>
+            </div>
+          </li>
+          <li>
+            <img src="art/orpheus-fixing-bugs.png" alt="A dinosaur saying it's going to fix the bug" class="dino">
+            <div>
+              <h3><span class="n">02</span> Ship it</h3>
+              <p>Push your repo with the flag, a writeup, and a Dockerfile if it needs a server. A reviewer plays it to make sure it actually works.</p>
+            </div>
+          </li>
+          <li>
+            <img src="art/creator-aditya-dino-hackerboi.png" alt="A smiling dinosaur giving a thumbs up" class="dino">
+            <div>
+              <h3><span class="n">03</span> Get the prize</h3>
+              <p>Hit the hours, pass review, get the prize. Then sit back and watch people try to break your trap.</p>
+            </div>
+          </li>
+        </ol>
+        <aside class="ticket">
+          <div class="ticket-top">PRIZE TICKET</div>
+          <div class="ticket-no">No. 000001</div>
+          <div class="ticket-big">10 hrs</div>
+          <div class="ticket-eq">of building =</div>
+          <div class="ticket-big">1 prize</div>
+          <p class="hand">no tiers, no grind. promise.</p>
           <a href="#" class="btn btn-green">Start building</a>
-        </div>
+        </aside>
       </div>
     </section>
 
@@ -143,7 +164,7 @@ we couldn't figure out how.
       <section id="faq" class="panel">
         <img src="art/roydeva026-dinohacker.png" alt="A dinosaur asleep at a laptop" class="dino corner">
         <h2 class="title">FAQ</h2>
-        <details><summary>Who can join?</summary><p>Any Hack Clubber aged 13 to 18. Never done a CTF? The board starts easy.</p></details>
+        <details><summary>Who can join?</summary><p>Any Hack Clubber aged 13 to 18. Never done a CTF? The flag drop starts easy.</p></details>
         <details><summary>What counts as a trap?</summary><p>Web, crypto, pwn, rev, forensics or misc. It needs a <code>flag{...}</code>, a writeup, and a Dockerfile if it runs as a server.</p></details>
         <details><summary>What time counts?</summary><p>Hours Hackatime logs on your challenge repo: the vulnerable app, the solve script and the writeup.</p></details>
         <details><summary>What's the prize?</summary><p>One fixed prize when you hit the hour goal. Details drop soon in #ctf.</p></details>
@@ -164,19 +185,6 @@ we couldn't figure out how.
     </footer>
   </div>
 
-  <div class="modal" id="modal" hidden>
-    <div class="modal-box">
-      <button class="modal-x" id="modalx" aria-label="Close">&times;</button>
-      <div class="modal-head"><span class="cat" id="mcat"></span> <span id="mpts"></span></div>
-      <h3 id="mtitle"></h3>
-      <p id="mdesc"></p>
-      <form id="flagform" autocomplete="off">
-        <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
-        <button type="submit" class="btn btn-green btn-sm">Submit</button>
-      </form>
-      <p id="flagmsg" class="small"></p>
-    </div>
-  </div>
 
   <div class="solved-pop" id="pop">
     <img src="art/Athul0491_Spy.png" alt="">

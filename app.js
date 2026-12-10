@@ -6,90 +6,19 @@ const hashes = [
   "f27bef5546ea08dd992c1d781f2341fcc87f3f372b193b76215328184fcf91bf"
 ];
 
-const cats = ["web", "crypto", "pwn", "rev", "forensics", "misc"];
-const rows = [100, 200, 300, 400, 500];
-
-const tiles = {
-  "web-100": { flag: 2, title: "beep boop", desc: "Sticky Fingers stashed a flag where search engines are told not to look. Robots are terrible at keeping secrets." },
-  "web-200": { flag: 3, title: "who goes there", desc: "This site thinks you're a guest. It decides that from something your browser stores and sends back. Can you change its mind?" },
-  "misc-100": { flag: 0, title: "the shadow", desc: "The Shadow hid a flag inside this very page. Real hackers read the source. It might not look like a flag at first." },
-  "misc-200": { flag: 1, title: "dino.exe", desc: "dino.exe left a message somewhere only developers look. Open your browser's dev tools." },
-  "misc-300": { flag: 4, title: "old school", desc: "Some codes never die. This one is from 1986, it has ten buttons, and it works on this page." }
-};
+const points = [100, 200, 100, 200, 300];
 
 const reveal = s => atob([...s].reverse().join(""));
 const $ = id => document.getElementById(id);
 
 let found = JSON.parse(localStorage.getItem("hcctf-found") || "[]");
-let current = null;
-
-function pointsFor(i) {
-  const key = Object.keys(tiles).find(k => tiles[k].flag === i);
-  return +key.split("-")[1];
-}
 
 function render() {
-  const score = found.reduce((s, i) => s + pointsFor(i), 0);
+  const score = found.reduce((t, i) => t + points[i], 0);
   document.querySelectorAll(".found").forEach(el => el.textContent = found.length);
   document.querySelectorAll(".score").forEach(el => el.textContent = score);
-  document.querySelectorAll(".tile[data-key]").forEach(t => {
-    const tile = tiles[t.dataset.key];
-    t.classList.toggle("done", !!tile && found.includes(tile.flag));
-  });
+  document.querySelectorAll(".clues li").forEach(li => li.classList.toggle("got", found.includes(+li.dataset.i)));
 }
-
-function buildBoard() {
-  const grid = $("boardgrid");
-  cats.forEach(c => {
-    const h = document.createElement("div");
-    h.className = "board-head cat-" + c;
-    h.textContent = c;
-    grid.appendChild(h);
-  });
-  rows.forEach(p => cats.forEach(c => {
-    const key = `${c}-${p}`;
-    const b = document.createElement("button");
-    b.className = "tile cat-" + c + (tiles[key] ? " open" : " lock");
-    b.dataset.key = key;
-    b.innerHTML = tiles[key] ? `<span>${p}</span>` : `<span>${p}</span><small>unclaimed</small>`;
-    b.addEventListener("click", () => openTile(key));
-    grid.appendChild(b);
-  }));
-}
-
-function openTile(key) {
-  const [c, p] = key.split("-");
-  const tile = tiles[key];
-  current = tile;
-  $("mcat").className = "cat cat-" + c;
-  $("mcat").textContent = c;
-  $("mpts").textContent = p + " pts";
-  $("flagmsg").textContent = "";
-  $("flag").value = "";
-  if (tile) {
-    $("mtitle").textContent = tile.title;
-    $("mdesc").textContent = tile.desc;
-    $("flagform").hidden = false;
-    if (found.includes(tile.flag)) {
-      $("flagmsg").className = "small ok";
-      $("flagmsg").textContent = "Already captured. Nice.";
-    }
-  } else {
-    $("mtitle").textContent = "unclaimed tile";
-    $("mdesc").innerHTML = `Nobody has built a ${p}-point ${c} trap yet. Build one, ship it, and this tile gets your name on it. <a href="#build" id="gobuild">Build a trap &raquo;</a>`;
-    $("flagform").hidden = true;
-  }
-  $("modal").hidden = false;
-  if (tile) $("flag").focus();
-}
-
-function closeModal() { $("modal").hidden = true; current = null; }
-
-$("modalx").addEventListener("click", closeModal);
-$("modal").addEventListener("click", e => {
-  if (e.target.id === "modal" || e.target.id === "gobuild") closeModal();
-});
-addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
 function pop(head, text) {
   $("pop").querySelector("b").textContent = head;
@@ -108,20 +37,25 @@ $("flagform").addEventListener("submit", async e => {
   e.preventDefault();
   const guess = $("flag").value.trim();
   const msg = $("flagmsg");
-  if (!guess || !current) return;
+  if (!guess) return;
   const i = hashes.indexOf(await sha256(guess));
-  if (i !== current.flag) {
+  if (i === -1) {
     msg.className = "small no";
-    msg.textContent = i !== -1 ? "That's a real flag, just not for this tile." : guess.startsWith("flag{") ? "Nope. Keep digging." : "Flags look like flag{...}";
+    msg.textContent = guess.startsWith("flag{") ? "Nope. Keep digging." : "Flags look like flag{...}";
     return;
   }
-  if (!found.includes(i)) {
-    found.push(i);
-    localStorage.setItem("hcctf-found", JSON.stringify(found));
+  $("flag").value = "";
+  if (found.includes(i)) {
+    msg.className = "small ok";
+    msg.textContent = "You already got that one.";
+    return;
   }
+  found.push(i);
+  localStorage.setItem("hcctf-found", JSON.stringify(found));
   render();
-  closeModal();
-  pop("FLAG CAPTURED", found.length === 5 ? "All 5 back. The Raptor Gang is finished. Now go build a trap." : `+${pointsFor(i)} pts. ${5 - found.length} to go.`);
+  msg.className = "small ok";
+  msg.textContent = `+${points[i]} pts`;
+  pop("FLAG CAPTURED", found.length === 5 ? "All 5 back. The Raptor Gang is finished. Now go build a trap." : `+${points[i]} pts. ${5 - found.length} to go.`);
 });
 
 const typed = $("typed");
@@ -167,5 +101,4 @@ addEventListener("keydown", e => {
   }
 });
 
-buildBoard();
 render();
