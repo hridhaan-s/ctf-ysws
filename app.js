@@ -52,7 +52,16 @@ $("flagform").addEventListener("submit", async e => {
   }
   found.push(i);
   localStorage.setItem("hcctf-found", JSON.stringify(found));
-  render();
+  const links = [...document.querySelectorAll('.bar a[href^="#"]')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id));
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+links.forEach(l => { const t = document.querySelector(l.getAttribute("href")); if (t) spy.observe(t); });
+
+render();
   msg.className = "small ok";
   msg.textContent = `+${points[i]} pts`;
   pop("FLAG CAPTURED", found.length === 5 ? "All 5 back. The Raptor Gang is finished. Now go build a trap." : `+${points[i]} pts. ${5 - found.length} to go.`);

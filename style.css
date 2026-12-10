@@ -27,38 +27,42 @@ a:hover { color: #ffffaa; }
 .top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
-  padding: 20px 0 16px;
+  padding: 22px 0 26px;
 }
-.logo img { height: 56px; display: block; }
+.logo img { height: 50px; display: block; }
 .hud { display: flex; align-items: center; gap: 22px; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
 .hud b { color: #fff; font-weight: normal; }
 .hud .score, .hud .found { color: #ffff55; font-size: 22px; }
 .blink { animation: blink 1.4s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .2; } }
 
-.bar {
-  display: flex;
-  border: 1px solid #222;
-  border-top: 2px solid #ff5555;
-  background: #0a0a0a;
-  margin-bottom: 22px;
-  overflow-x: auto;
-}
+.bar { display: flex; align-items: center; gap: 22px; margin: 0 auto 0 30px; }
 .bar a {
-  color: #aaa;
+  position: relative;
+  color: #888;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  font-size: 19px;
-  padding: 8px 16px;
-  border-right: 1px solid #1a1a1a;
+  font-size: 21px;
+  padding: 6px 0;
   white-space: nowrap;
+  transition: color .15s;
 }
-.bar a:hover { color: #fff; background: #151515; }
-.bar a.on { color: #fff; background: #ff5555; }
-.bar .bar-lab { margin-left: auto; border-right: 0; border-left: 1px solid #1a1a1a; color: #55ff55; }
+.bar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+.bar a:hover { color: #fff; }
+.bar a.on { color: #fff; }
+.bar a.on::after { transform: scaleX(1); }
+.bar .bar-lab { color: #55ff55; }
+.bar .bar-lab::after { background: #55ff55; }
 
 .panel {
   position: relative;
@@ -121,6 +125,7 @@ section { margin-bottom: 30px; }
   border-radius: 3px;
   border: 1px solid;
   cursor: pointer;
+  white-space: nowrap;
 }
 .btn:active { transform: translateY(1px); }
 .btn-lg { font-size: 17px; padding: 12px 26px; }
@@ -283,6 +288,11 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .konami .agent .dino { animation: spin 1s ease-in-out; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+@media (max-width: 1000px) {
+  .top { flex-wrap: wrap; }
+  .bar { order: 3; width: 100%; margin: 4px 0 0; overflow-x: auto; gap: 20px; }
+  .hud { margin-left: auto; }
+}
 @media (max-width: 860px) {
   .drop { grid-template-columns: 1fr; }
   .drop-box { position: static; }
@@ -294,7 +304,7 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
   .hud { gap: 12px; font-size: 11px; }
 }
 @media (max-width: 560px) {
-  .top { flex-direction: column; }
+  .logo img { height: 38px; }
   .log-steps li { grid-template-columns: 1fr; gap: 6px; }
   .log-steps .dino { width: 120px; height: 90px; }
 }
