@@ -118,6 +118,54 @@ $("finale-go").addEventListener("click", closeFinale);
 $("finale").addEventListener("click", e => { if (e.target.id === "finale") closeFinale(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("finale").hidden) closeFinale(); });
 
+const logLines = [
+  "nmap -sV 10.13.37.0/24",
+  "Discovered open port 80/tcp on 10.13.37.4",
+  "Discovered open port 22/tcp on 10.13.37.4",
+  "gobuster dir -u http://10.13.37.4 -w common.txt",
+  "/robots.txt          (Status: 200)",
+  "/admin               (Status: 403)",
+  "/backup.zip          (Status: 200)",
+  "curl -s http://10.13.37.4/robots.txt",
+  "Disallow: /secret",
+  "john --wordlist=rockyou.txt hash.txt",
+  "Loaded 1 password hash (bcrypt)",
+  "rawr123         (orpheus)",
+  "ssh orpheus@10.13.37.4",
+  "orpheus@raptor:~$ ls -la",
+  "-rw-r----- 1 root raptor  38 flag.txt",
+  "orpheus@raptor:~$ sudo -l",
+  "(ALL) NOPASSWD: /usr/bin/find",
+  "find . -exec /bin/sh \\; -quit",
+  "# whoami",
+  "root",
+  "# cat flag.txt",
+  "flag{nice_try_this_one_is_fake}",
+  "strings dino.exe | grep -i flag",
+  "binwalk -e evidence.png",
+  "python3 exploit.py --target 10.13.37.9",
+  "[+] overwrote return address",
+  "[+] got shell",
+  "nc -lvnp 4444",
+  "Connection received on 10.13.37.9",
+  "xxd sus.bin | head",
+  "sqlmap -u 'http://10.13.37.4/item?id=1'",
+  "[INFO] parameter 'id' is vulnerable"
+];
+if ($("log")) {
+  const stamp = n => "[" + (n * 0.0137).toFixed(4).padStart(9) + "] ";
+  let n = 0;
+  const lines = [];
+  for (; n < 40; n++) lines.push(stamp(n) + logLines[n % logLines.length]);
+  $("log").textContent = lines.join("\n");
+  if (!reduced) setInterval(() => {
+    lines.shift();
+    lines.push(stamp(n) + logLines[n % logLines.length]);
+    n++;
+    $("log").textContent = lines.join("\n");
+  }, 450);
+}
+
 const links = [...document.querySelectorAll('.bar a[href^="#"]')];
 const spy = new IntersectionObserver(entries => {
   entries.forEach(e => {
