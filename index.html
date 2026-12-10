@@ -9,8 +9,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Press+Start+2P&family=VT323&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>try { if (sessionStorage.getItem("hcctf-in")) document.documentElement.classList.add("in"); else document.documentElement.classList.add("splashing"); } catch (e) {}</script>
+  <noscript><style>.splash { display: none; }</style></noscript>
 </head>
 <body>
+  <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate" id="gate">
+      <p class="gate-kicker">Hack Club CTF // incoming transmission</p>
+      <h1 class="gate-title" id="gate-title">so you wanna be a <span class="glitch" data-text="REAL HACKER???">REAL HACKER???</span></h1>
+      <button type="button" class="gate-btn" id="gate-btn">[ &gt; START HACKING ]</button>
+      <p class="gate-hint">sound on for the full experience</p>
+    </div>
+    <div class="term" id="term" hidden>
+      <pre class="term-out" id="term-out" aria-live="polite"></pre>
+      <div class="granted" id="granted" hidden><span>ACCESS</span><span>GRANTED</span></div>
+    </div>
+    <button type="button" class="splash-skip" id="splash-skip">skip &rsaquo;</button>
+    <div class="wipe" id="wipe"></div>
+  </div>
   <div class="page">
     <header class="top">
       <a href="#" class="logo"><img src="logo.png" alt="Hack Club CTF"></a>
