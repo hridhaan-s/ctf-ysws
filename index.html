@@ -3,279 +3,187 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hack Club CTF · Build challenges, break challenges, get stuff</title>
-  <meta name="description" content="A CTF library and practice lab for Hack Clubbers. Build real challenges, log your hours, get a prize.">
+  <title>Hack Club CTF · Operation Orpheus</title>
+  <meta name="description" content="The Raptor Gang stole Hack Club's flags. Get them back, then build a challenge of your own and get a prize.">
   <link rel="icon" type="image/png" href="https://assets.hackclub.com/favicons/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Share+Tech+Mono&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page">
     <header class="top">
       <a href="#" class="logo"><img src="logo.png" alt="Hack Club CTF"></a>
-      <a href="#" class="btn btn-yellow btn-sm" id="signin">Sign in</a>
+      <div class="hud">
+        <div><span class="dim">status</span> <b class="green"><span class="blink">&#9679;</span> online</b></div>
+        <div><span class="dim">your score</span> <b class="score">0</b> <span class="dim">pts</span></div>
+        <div><span class="dim">flags</span> <b class="found">0</b><span class="dim">/5</span></div>
+        <a href="#" class="btn btn-yellow btn-sm" id="signin">Sign in</a>
+      </div>
     </header>
 
-    <div class="shell">
-      <nav class="tabs">
-        <a href="#" class="on">home</a>
-        <a href="#library">library</a>
-        <a href="https://portal.ctf.hackclub.com/ctfd/">lab</a>
-        <a href="#how">how</a>
-        <a href="#rules">rules</a>
-        <a href="#faq">faq</a>
-        <a href="#hunt" class="tabs-status"><b class="blink">&#9679;</b> flags found <span class="found">0</span>/5</a>
-      </nav>
-      <div class="ticker"><div class="ticker-track"><span>&gt; there are 5 flags hidden on this site</span><span>&gt; only hack the lab, never real sites</span><span>&gt; ship a challenge, hit 10 hrs, get a prize</span><span>&gt; stuck? ask in #ctf</span><span>&gt; robots are bad at keeping secrets</span><span>&gt; there are 5 flags hidden on this site</span><span>&gt; only hack the lab, never real sites</span><span>&gt; ship a challenge, hit 10 hrs, get a prize</span><span>&gt; stuck? ask in #ctf</span><span>&gt; robots are bad at keeping secrets</span></div></div>
+    <nav class="bar">
+      <a href="#briefing" class="on">Briefing</a>
+      <a href="#wanted">Most wanted</a>
+      <a href="#board">Board</a>
+      <a href="#build">Build a trap</a>
+      <a href="#rules">Rules</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://portal.ctf.hackclub.com/ctfd/" class="bar-lab">CTFd lab &raquo;</a>
+    </nav>
 
-      <div class="inner">
-        <section class="hero">
-          <div class="hero-text">
-            <h1><span class="glitch" data-text="Break real stuff.">Break real stuff.</span><br>Build real stuff.<br><span class="scribble">Get free stuff.<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 9 C40 3 80 12 120 6 S180 4 197 8" fill="none" stroke="#f1c40f" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
-            <p>A free Hack Club program for ages 13 to 18. Build your own CTF challenges, log the hours on Hackatime, and get a prize. Every challenge you ship goes into the library, so every Hack Clubber can practise on it.</p>
-            <div class="hero-btns">
-              <a href="https://portal.ctf.hackclub.com/ctfd/" class="btn btn-green btn-lg">Enter the lab</a>
-              <a href="#how" class="btn btn-yellow">Submit a challenge</a>
-              <a href="#" class="dotted">Sign in with Hack Club</a>
-            </div>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
-                  <feDisplacementMap in="SourceGraphic" scale="3.2"/>
-                </filter>
-              </defs>
-              <g filter="url(#wob)" fill="none" stroke="#f2f2f2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 242 C80 238 140 245 210 241 S340 238 402 243" />
-                <path d="M40 252 h20 M90 254 h12 M300 253 h26 M360 251 h10" stroke="#444" />
+    <section id="briefing" class="briefing panel">
+      <div class="agent">
+        <img src="art/cole_wilson_detective_dino.png" alt="Agent Orpheus, a dinosaur in a detective hat holding a magnifying glass" class="dino">
+        <p class="hand caption">agent orpheus<br><span>(that's her hat)</span></p>
+      </div>
+      <div class="brief">
+        <div class="brief-head"><span class="stamp">TOP SECRET</span> mission briefing #001</div>
+        <pre class="typed" id="typed" data-text="Agent,
 
-                <g class="lock">
-                  <path d="M38 118 v-16 a16 16 0 0 1 32 0 v4" stroke="#f1c40f" />
-                  <rect x="30" y="118" width="46" height="36" rx="5" fill="#0b0b0b" stroke="#f1c40f" />
-                  <path d="M53 130 v10" stroke="#f1c40f" />
-                  <path d="M44 124 l6 8 -4 6 6 10" stroke="#ec3750" stroke-width="2" />
-                </g>
-                <g class="key" transform="rotate(-25 70 185)">
-                  <circle cx="58" cy="185" r="8" stroke="#f1c40f" />
-                  <path d="M66 185 h26 M84 185 v6 M90 185 v5" stroke="#f1c40f" />
-                </g>
+Last night the Raptor Gang broke into Hack Club
+and stole every flag we had. They hid them all
+over this site, and they think nobody can find them.
 
-                <path d="M110 216 C80 222 58 214 46 196 C60 226 92 236 116 232" fill="#0b0b0b" />
-                <path d="M142 140 C110 150 98 190 106 222 C110 240 198 241 208 228 C218 210 214 168 196 148" fill="#0b0b0b" />
-                <path d="M130 158 l-12 -2 6 10 M118 178 l-12 0 8 9 M112 199 l-12 2 9 7" stroke="#ec3750" fill="#ec3750" />
-                <path d="M134 126 C129 90 160 77 186 84 C212 90 224 108 219 126 C215 141 195 149 175 148 C155 148 139 141 134 126 Z" fill="#0b0b0b" />
-                <path d="M150 88 l-2 -12 10 7 M164 82 l2 -12 7 10" stroke="#ec3750" fill="#ec3750" />
-                <g class="eye">
-                  <circle cx="186" cy="108" r="7" fill="#f2f2f2" stroke="none" />
-                  <circle cx="188" cy="108" r="3.6" fill="#000" stroke="none" />
-                  <circle cx="189.5" cy="106" r="1.2" fill="#fff" stroke="none" />
-                </g>
-                <ellipse cx="200" cy="128" rx="6" ry="3" fill="#ec3750" stroke="none" opacity=".75" />
-                <path d="M201 135 Q207 140 213 133" />
-                <path d="M210 102 l3 -2" stroke-width="2" />
-                <path d="M196 176 C210 188 214 204 212 224" />
-                <circle cx="212" cy="227" r="4" fill="#0b0b0b" />
-                <path d="M150 238 c0 -8 14 -8 14 0 M178 238 c0 -8 14 -8 14 0" />
+Your mission:
+  1. Get the flags back.
+  2. Build a trap (a challenge) to catch the next one.
+  3. Ship it. We send you a prize.
 
-                <path d="M214 158 L292 154 L295 230 L216 233 Z" fill="#050505" />
-                <path d="M200 233 L304 229 L314 240 L192 242 Z" fill="#0b0b0b" />
+Good luck. This message will not self-destruct,
+we couldn't figure out how.
 
-                <path d="M326 240 V88" stroke-width="3" />
-                <path d="M312 241 C318 233 334 233 340 241" />
-                <g class="flag">
-                  <path d="M327 90 C344 82 360 98 382 89 L384 126 C362 135 346 118 328 125 Z" fill="#ec3750" stroke="#ec3750" />
-                </g>
-
-                <g class="bug">
-                  <ellipse cx="372" cy="226" rx="10" ry="7" fill="#0b0b0b" stroke="#33d6a6" />
-                  <path d="M372 219 v14 M364 222 l-6 -4 M364 230 l-6 4 M380 222 l6 -4 M380 230 l6 4 M368 219 l-3 -6 M376 219 l3 -6" stroke="#33d6a6" stroke-width="2" />
-                </g>
-                <path d="M392 200 C398 188 390 180 384 186" stroke="#666" stroke-width="1.8" />
-                <path d="M386 190 l-3 -5 6 1" stroke="#666" stroke-width="1.8" />
-
-                <path d="M140 20 C140 9 262 7 266 20 L266 52 C266 63 198 63 188 63 L176 75 L174 63 C150 63 140 61 140 50 Z" fill="#0b0b0b" />
-              </g>
-
-              <g class="spark" fill="#f1c40f">
-                <path d="M290 40 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 z" />
-                <path d="M110 60 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" />
-                <path d="M396 60 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z" />
-                <path d="M30 210 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" />
-              </g>
-
-              <g font-family="'Patrick Hand', 'Comic Sans MS', cursive" text-anchor="middle">
-                <text x="202" y="44" font-size="19" fill="#f2f2f2">hehe, pwned :3</text>
-                <text x="355" y="113" font-size="16" fill="#fff" transform="rotate(-4 355 113)">flag{}</text>
-                <text x="372" y="208" font-size="13" fill="#666" transform="rotate(8 372 208)">bug!</text>
-              </g>
-              <g font-family="'Lucida Console', monospace" font-size="9" fill="#33d6a6">
-                <text x="224" y="176" transform="rotate(-2 224 176)">$ ./exploit</text>
-                <text x="225" y="192" transform="rotate(-2 225 192)" fill="#888">[+] shell!</text>
-                <text x="226" y="208" transform="rotate(-2 226 208)" fill="#f1c40f">flag{...}</text>
-                <text x="227" y="223" transform="rotate(-2 227 223)" class="cursor">_</text>
-              </g>
-            </svg>
-          </div>
-        </section>
-
-        <hr class="rule">
-
-        <div class="cols">
-          <main class="main">
-            <section id="how">
-              <h2>How it works</h2>
-              <ol class="steps">
-                <li>
-                  <span class="num">1</span>
-                  <div>
-                    <h3>Build a challenge</h3>
-                    <p>Make something breakable: a leaky web app, a busted cipher, a binary with a bug, a pcap full of secrets. Hackatime tracks your hours while you build.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="num">2</span>
-                  <div>
-                    <h3>Ship it</h3>
-                    <p>Push your repo with a Dockerfile (if it needs a server), the flag, and a writeup that explains the intended solve. A reviewer plays your challenge to check it works.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="num">3</span>
-                  <div>
-                    <h3>Get your prize</h3>
-                    <p>Hit the hour goal and we ship you the prize. Your challenge goes live in the library with your name on it, and people start trying to break it.</p>
-                  </div>
-                </li>
-              </ol>
-            </section>
-
-            <section id="library">
-              <h2>The Library <span class="tag">preview</span></h2>
-              <p class="muted">These are example challenges to show the format. The real library fills up as Hack Clubbers ship theirs.</p>
-              <table class="grid">
-                <thead>
-                  <tr><th>Challenge</th><th>Category</th><th>Difficulty</th><th class="r">Points</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><a href="#">cookie monster</a></td><td><span class="cat web">web</span></td><td><span class="stars">&#9733;<i>&#9733;&#9733;</i></span></td><td class="r">100</td></tr>
-                  <tr><td><a href="#">caesar's revenge</a></td><td><span class="cat crypto">crypto</span></td><td><span class="stars">&#9733;<i>&#9733;&#9733;</i></span></td><td class="r">100</td></tr>
-                  <tr><td><a href="#">lost in the pcap</a></td><td><span class="cat foren">forensics</span></td><td><span class="stars">&#9733;&#9733;<i>&#9733;</i></span></td><td class="r">250</td></tr>
-                  <tr><td><a href="#">crackme_v2.exe</a></td><td><span class="cat rev">rev</span></td><td><span class="stars">&#9733;&#9733;<i>&#9733;</i></span></td><td class="r">300</td></tr>
-                  <tr><td><a href="#">overflowing orpheus</a></td><td><span class="cat pwn">pwn</span></td><td><span class="stars">&#9733;&#9733;&#9733;</span></td><td class="r">500</td></tr>
-                  <tr class="yours"><td colspan="4"><a href="#how">+ your challenge here</a></td></tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section id="rules">
-              <h2>Ground rules</h2>
-              <ul class="rules">
-                <li><b>Only hack the lab.</b> Everything here is built to be broken. Real websites, school networks and other people's stuff are off limits, always.</li>
-                <li><b>No flag sharing.</b> Hints in #ctf are cool. Pasting flags is not.</li>
-                <li><b>Your challenge has to be solvable.</b> If the reviewer can't solve it from your writeup, it goes back to you.</li>
-                <li><b>Don't attack the infrastructure.</b> Break the challenges, not the CTFd box they run on. Found a real bug in the platform? Tell us in #ctf.</li>
-              </ul>
-            </section>
-
-            <section id="faq">
-              <h2>FAQ</h2>
-              <details>
-                <summary>Who can join?</summary>
-                <p>Any Hack Clubber aged 13 to 18. Total beginner? Start in the lab and solve a few easy ones before you build.</p>
-              </details>
-              <details>
-                <summary>What counts as a challenge?</summary>
-                <p>Web, crypto, pwn, reverse engineering, forensics or OSINT. It needs a flag in the format <code>flag{...}</code>, a writeup, and a Dockerfile if it runs as a server.</p>
-              </details>
-              <details>
-                <summary>What time counts?</summary>
-                <p>Time Hackatime logs on your challenge repo: writing the vulnerable app, the solve script and the writeup.</p>
-              </details>
-              <details>
-                <summary>What's the prize?</summary>
-                <p>A fixed prize once you hit the hour goal. Details are dropping soon, so keep an eye on #ctf.</p>
-              </details>
-              <details>
-                <summary>Can I use AI?</summary>
-                <p>Use it to learn, but the challenge and the writeup have to be yours. Reviewers can tell, and you won't learn to hack by letting a robot do it.</p>
-              </details>
-              <details>
-                <summary>Is this legal?</summary>
-                <p>Yes, because everything in the lab is built to be attacked and you have permission to attack it. The same tricks on a real site without permission are illegal. Don't.</p>
-              </details>
-            </section>
-          </main>
-
-          <aside class="side">
-            <div class="box">
-              <div class="box-head"><span>~/</span>the_deal</div>
-              <div class="box-body deal">
-                <div class="deal-big">10 hrs</div>
-                <div class="deal-arrow">&#8595;</div>
-                <div class="deal-big gold">1 prize</div>
-                <p class="muted small">Fixed prize, no grind tiers. Ship a challenge, hit the hours, get the thing.</p>
-                <div class="meter"><span style="width:0%"></span></div>
-                <p class="small center">0 / 10 hrs <a href="#">sign in</a> to track</p>
-              </div>
-            </div>
-
-            <div class="box" id="hunt" data-x="ZmxhZ3t2aWV3X3NvdXJjZV9pc19hX2hhY2tlcl9tb3ZlfQ==">
-              <div class="box-head red"><span>~/</span>flag_hunt</div>
-              <div class="box-body">
-                <p class="small">5 flags are hidden on this site. Find them all.</p>
-                <ul class="hunt">
-                  <li data-i="0">real hackers read the source</li>
-                  <li data-i="1">devs leave stuff in the console</li>
-                  <li data-i="2">robots are bad at secrets</li>
-                  <li data-i="3">the site thinks you're a guest</li>
-                  <li data-i="4">some codes never die</li>
-                </ul>
-                <form id="flagform" autocomplete="off">
-                  <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
-                  <button type="submit" class="btn btn-green btn-sm">Submit</button>
-                </form>
-                <p id="flagmsg" class="small"></p>
-              </div>
-            </div>
-
-            <div class="box">
-              <div class="box-head blue"><span>~/</span>categories</div>
-              <div class="box-body">
-                <ul class="catlist">
-                  <li><span class="cat web">web</span> break websites</li>
-                  <li><span class="cat crypto">crypto</span> crack ciphers</li>
-                  <li><span class="cat pwn">pwn</span> smash binaries</li>
-                  <li><span class="cat rev">rev</span> take apart programs</li>
-                  <li><span class="cat foren">forensics</span> dig through files</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="box">
-              <div class="box-head green"><span>~/</span>hang_out</div>
-              <div class="box-body">
-                <p class="small">Stuck? Want hints? Showing off a solve? Come to <a href="https://app.slack.com/client/T0266FRGM/C76JMB0DC/">#ctf</a> on the Hack Club Slack.</p>
-              </div>
-            </div>
-          </aside>
+- Orpheus"></pre>
+        <div class="brief-btns">
+          <a href="#board" class="btn btn-green btn-lg">Accept mission</a>
+          <a href="#build" class="btn btn-yellow">I want to build</a>
         </div>
       </div>
+    </section>
 
-      <footer class="foot">
-        <div class="badges">
-          <span class="b88 b-hc"><b>HACK</b>CLUB</span>
-          <span class="b88 b-ctfd"><b>CTFd</b>inside</span>
-          <span class="b88 b-flag"><b>flag{</b>valid}</span>
-          <span class="b88 b-res"><b>1024x768</b>best viewed</span>
+    <section id="wanted">
+      <h2 class="title">Most wanted <span class="hand note">&larr; seen them? report to #ctf</span></h2>
+      <div class="posters">
+        <figure class="poster" style="--r:-3deg">
+          <div class="poster-top">WANTED</div>
+          <img src="art/sorenblank_Thief_Dino.png" alt="A dinosaur in a burglar mask holding a knife">
+          <div class="poster-name">"Sticky Fingers"</div>
+          <div class="poster-crime">stole the web flags</div>
+          <div class="poster-bounty">REWARD: 300 pts</div>
+        </figure>
+        <figure class="poster" style="--r:2deg">
+          <div class="poster-top">WANTED</div>
+          <img src="art/dinosaur_ninja.png" alt="A dinosaur wearing a ninja headband">
+          <div class="poster-name">"The Shadow"</div>
+          <div class="poster-crime">hid a flag in the source</div>
+          <div class="poster-bounty">REWARD: 100 pts</div>
+        </figure>
+        <figure class="poster" style="--r:-1.5deg">
+          <div class="poster-top">WANTED</div>
+          <img src="art/TerribleCodes_dino_exe.png" alt="A dinosaur in sunglasses holding a floppy disk">
+          <div class="poster-name">"dino.exe"</div>
+          <div class="poster-crime">messed with the console</div>
+          <div class="poster-bounty">REWARD: 200 pts</div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="board" class="panel">
+      <h2 class="title">The board <span class="hand note">click a tile to play</span></h2>
+      <div class="board" id="boardgrid"></div>
+      <p class="legend">
+        <span><i class="sw sw-open"></i> playable</span>
+        <span><i class="sw sw-done"></i> solved</span>
+        <span><i class="sw sw-lock"></i> unclaimed: nobody has built it yet. <a href="#build">That could be you.</a></span>
+      </p>
+    </section>
+
+    <section id="build">
+      <h2 class="title">Build a trap, get a prize</h2>
+      <p class="lead">Every grey tile on the board is waiting for a builder. Make a challenge, log your hours on Hackatime, and once you hit the goal, we ship you a prize. Your trap goes on the board with your name on it, for every Hack Clubber to try.</p>
+      <div class="steps">
+        <div class="step">
+          <img src="art/J_Meow_terminal_dino.png" alt="A dinosaur with a terminal prompt on its face" class="dino">
+          <h3><span class="n">1</span> Build it</h3>
+          <p>A leaky web app, a busted cipher, a buggy binary, a pcap full of secrets. Hackatime tracks your hours.</p>
         </div>
-        <p>Made by Hack Clubbers, for Hack Clubbers. Only hack what you're allowed to hack.</p>
-      </footer>
-      <div id="toast" class="toast"></div>
+        <div class="step">
+          <img src="art/orpheus-fixing-bugs.png" alt="A dinosaur saying it's going to fix the bug" class="dino">
+          <h3><span class="n">2</span> Ship it</h3>
+          <p>Push your repo with the flag, a writeup, and a Dockerfile if it needs a server. A reviewer plays it to make sure it works.</p>
+        </div>
+        <div class="step">
+          <img src="art/creator-aditya-dino-hackerboi.png" alt="A smiling dinosaur giving a thumbs up" class="dino">
+          <h3><span class="n">3</span> Get the prize</h3>
+          <p>Hit the hours, pass review, get the prize. Then watch people try to break your trap.</p>
+        </div>
+        <div class="deal">
+          <div class="deal-top">the deal</div>
+          <div class="deal-big">10 hrs</div>
+          <div class="deal-arrow">&darr;</div>
+          <div class="deal-big gold">1 prize</div>
+          <p>Fixed prize. No tiers, no grind.</p>
+          <a href="#" class="btn btn-green">Start building</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="two">
+      <section id="rules" class="panel">
+        <img src="art/deltea_sheriff.png" alt="A dinosaur in a sheriff hat" class="dino corner">
+        <h2 class="title">The law round here</h2>
+        <ul class="rules">
+          <li><b>Only hack the lab.</b> Real sites, school networks and other people's stuff are off limits. Always.</li>
+          <li><b>No flag sharing.</b> Hints in #ctf are cool. Pasting flags is not.</li>
+          <li><b>Traps must be solvable.</b> If the reviewer can't solve it from your writeup, it comes back to you.</li>
+          <li><b>Don't attack the infrastructure.</b> Found a real bug in the platform? Tell us in #ctf.</li>
+        </ul>
+      </section>
+
+      <section id="faq" class="panel">
+        <img src="art/roydeva026-dinohacker.png" alt="A dinosaur asleep at a laptop" class="dino corner">
+        <h2 class="title">FAQ</h2>
+        <details><summary>Who can join?</summary><p>Any Hack Clubber aged 13 to 18. Never done a CTF? The board starts easy.</p></details>
+        <details><summary>What counts as a trap?</summary><p>Web, crypto, pwn, rev, forensics or misc. It needs a <code>flag{...}</code>, a writeup, and a Dockerfile if it runs as a server.</p></details>
+        <details><summary>What time counts?</summary><p>Hours Hackatime logs on your challenge repo: the vulnerable app, the solve script and the writeup.</p></details>
+        <details><summary>What's the prize?</summary><p>One fixed prize when you hit the hour goal. Details drop soon in #ctf.</p></details>
+        <details><summary>Can I use AI?</summary><p>To learn, sure. The trap and the writeup have to be yours. Reviewers can tell.</p></details>
+        <details><summary>Is this legal?</summary><p>Yes. Everything here is built to be attacked and you have permission. The same tricks on a real site without permission are illegal. Don't.</p></details>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <div class="badges">
+        <span class="b88 b-hc"><b>HACK</b>CLUB</span>
+        <span class="b88 b-ctfd"><b>CTFd</b>inside</span>
+        <span class="b88 b-flag"><b>flag{</b>valid}</span>
+        <span class="b88 b-res"><b>1024x768</b>best viewed</span>
+      </div>
+      <p>Dino drawings by Hack Clubbers from <a href="https://rawr.hackclub.com/">rawr.hackclub.com</a>: cole_wilson, J_Meow, creator-aditya, deltea, roydeva026, sorenblank, TerribleCodes, Athul0491 and friends.</p>
+      <p class="dim">Made by Hack Clubbers, for Hack Clubbers. Only hack what you're allowed to hack.</p>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="modal-x" id="modalx" aria-label="Close">&times;</button>
+      <div class="modal-head"><span class="cat" id="mcat"></span> <span id="mpts"></span></div>
+      <h3 id="mtitle"></h3>
+      <p id="mdesc"></p>
+      <form id="flagform" autocomplete="off">
+        <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
+        <button type="submit" class="btn btn-green btn-sm">Submit</button>
+      </form>
+      <p id="flagmsg" class="small"></p>
     </div>
   </div>
+
+  <div class="solved-pop" id="pop">
+    <img src="art/Athul0491_Spy.png" alt="">
+    <div><b>FLAG CAPTURED</b><span id="poptext"></span></div>
+  </div>
+
+  <div id="x" hidden data-x="ZmxhZ3t2aWV3X3NvdXJjZV9pc19hX2hhY2tlcl9tb3ZlfQ=="></div>
   <script src="app.js"></script>
 </body>
 </html>

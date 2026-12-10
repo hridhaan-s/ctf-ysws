@@ -38,6 +38,8 @@ Then open http://localhost:8000.
 
 There are 5 flags hidden around the site. Good luck.
 
+The dino drawings come from [rawr.hackclub.com](https://rawr.hackclub.com/), drawn by Hack Clubbers.
+
 ## Come hang out
 
 Stuck on a challenge or want to show off a solve? Come to [#ctf](https://app.slack.com/client/T0266FRGM/C76JMB0DC/) on the Hack Club Slack.
