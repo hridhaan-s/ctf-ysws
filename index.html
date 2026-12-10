@@ -116,68 +116,66 @@
       </div>
     </section>
 
-    <section id="build">
-      <h2 class="title">Build a trap, get a prize</h2>
-      <p class="lead">Found the flags? Now make your own. Build a challenge, log your hours on Hackatime, and once you hit the goal, we ship you a prize. Your trap goes into the CTFd lab with your name on it, for every Hack Clubber to try.</p>
-      <div class="log">
-        <ol class="log-steps">
-          <li>
-            <img src="art/J_Meow_terminal_dino.png" alt="A dinosaur with a terminal prompt on its face" class="dino">
-            <div>
-              <h3><span class="n">01</span> Build it</h3>
-              <p>A leaky web app, a busted cipher, a buggy binary, a pcap full of secrets. Hackatime tracks your hours while you work.</p>
-            </div>
-          </li>
-          <li>
-            <img src="art/orpheus-fixing-bugs.png" alt="A dinosaur saying it's going to fix the bug" class="dino">
-            <div>
-              <h3><span class="n">02</span> Ship it</h3>
-              <p>Push your repo with the flag, a writeup, and a Dockerfile if it needs a server. A reviewer plays it to make sure it actually works.</p>
-            </div>
-          </li>
-          <li>
-            <img src="art/creator-aditya-dino-hackerboi.png" alt="A smiling dinosaur giving a thumbs up" class="dino">
-            <div>
-              <h3><span class="n">03</span> Get the prize</h3>
-              <p>Hit the hours, pass review, get the prize. Then sit back and watch people try to break your trap.</p>
-            </div>
-          </li>
-        </ol>
-        <aside class="ticket">
-          <div class="ticket-top">PRIZE TICKET</div>
-          <div class="ticket-no">No. 000001</div>
-          <div class="ticket-big">10 hrs</div>
-          <div class="ticket-eq">of building =</div>
-          <div class="ticket-big">1 prize</div>
-          <p class="hand">no tiers, no grind. promise.</p>
-          <a href="#" class="btn btn-green">Start building</a>
-        </aside>
+    <section id="build" class="doc">
+      <div class="doc-head">
+        <img src="art/J_Meow_terminal_dino.png" alt="" class="dino flank flank-l">
+        <img src="art/creator-aditya-dino-hackerboi.png" alt="" class="dino flank flank-r">
+        <h2 class="doc-title">The Hack Club <span class="squig">CTF<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C40 3 80 12 120 6 S180 4 197 8" fill="none" stroke="#ec3750" stroke-width="3" stroke-linecap="round"/></svg></span> Program</h2>
+        <p class="doc-lede">Build a challenge people can break. Get a prize.</p>
+        <a href="https://forms.hackclub.com/ctf" class="doc-link" target="_blank" rel="noopener">Apply to CTF Team &rarr;</a>
       </div>
+
+      <h3 class="doc-h">How it works</h3>
+      <p>Build a CTF challenge and log your hours on Hackatime. Ship it with a writeup. A reviewer plays it, and if it works, you get the prize and your challenge goes into the CTFd lab with your name on it, for every Hack Clubber to try.</p>
+
+      <h3 class="doc-h">Rewards</h3>
+      <p class="fine"><b>Note:</b> the prize is fixed for now. The exact prize gets announced in #ctf before launch.</p>
+      <div class="rule-label"><span>Per challenge</span></div>
+      <div class="rows">
+        <div class="row"><div class="val gold">10 hrs</div><div><b>1 prize</b><span>Log 10 hours on one challenge and pass review. No tiers, no grind.</span></div></div>
+      </div>
+
+      <h3 class="doc-h">What you can build</h3>
+      <div class="rule-label"><span>Categories</span></div>
+      <div class="rows">
+        <div class="row"><div class="val cat-web">web</div><div><b>Break websites</b><span>Login bypasses, injections, leaky APIs, cookie tricks.</span></div></div>
+        <div class="row"><div class="val cat-crypto">crypto</div><div><b>Crack ciphers</b><span>Homemade encryption with a flaw, bad randomness, weak keys.</span></div></div>
+        <div class="row"><div class="val cat-pwn">pwn</div><div><b>Smash binaries</b><span>Buffer overflows, format strings, programs that trust their input too much.</span></div></div>
+        <div class="row"><div class="val cat-rev">rev</div><div><b>Take programs apart</b><span>Crackmes, obfuscated scripts, binaries that hide the flag.</span></div></div>
+        <div class="row"><div class="val cat-forensics">forensics</div><div><b>Dig through files</b><span>A pcap, a disk image, a photo with something tucked inside.</span></div></div>
+      </div>
+
+      <h3 class="doc-h">What you ship</h3>
+      <div class="ship">
+        <div><i>&#9873;</i><b>The flag</b><span>In the format <code>flag{...}</code></span></div>
+        <div><i>&#9998;</i><b>A writeup</b><span>The intended solve, step by step</span></div>
+        <div><i>&#9635;</i><b>A Dockerfile</b><span>If your challenge runs as a server</span></div>
+        <div><i>&#123;&#125;</i><b>Your repo</b><span>Public, with your Hackatime hours on it</span></div>
+      </div>
+      <p class="fine">If the reviewer can't solve it from your writeup, it comes back to you with notes.</p>
+
+      <h3 class="doc-h" id="rules">Rules</h3>
+      <div class="split">
+        <div>
+          <p><b>Only hack the lab.</b> Real sites, school networks and other people's stuff are off limits. Always.</p>
+          <p><b>No flag sharing.</b> Hints in #ctf are cool. Pasting flags is not.</p>
+          <p><b>Don't attack the infrastructure.</b> Break the challenges, not the box they run on. Found a real bug in the platform? Tell us in #ctf.</p>
+        </div>
+        <img src="art/deltea_sheriff.png" alt="A dinosaur in a sheriff hat" class="dino">
+      </div>
+
+      <h3 class="doc-h">AI policy</h3>
+      <div class="split">
+        <p>Using AI to learn or debug is fine. Challenges and writeups that are entirely AI-generated won't be accepted. Reviewers will check, and honestly, you won't learn to hack by letting a robot do it.</p>
+        <img src="art/roydeva026-dinohacker.png" alt="A dinosaur asleep at a laptop" class="dino">
+      </div>
+
+      <h3 class="doc-h" id="faq">FAQ</h3>
+      <details><summary>Who can join?</summary><p>Any Hack Clubber aged 13 to 18. Never done a CTF? Catch the Most Wanted first, they start easy.</p></details>
+      <details><summary>What time counts?</summary><p>Hours Hackatime logs on your challenge repo: the vulnerable app, the solve script and the writeup.</p></details>
+      <details><summary>Is this legal?</summary><p>Yes. Everything here is built to be attacked and you have permission. The same tricks on a real site without permission are illegal. Don't.</p></details>
+      <details><summary>Where do I ask for help?</summary><p>#ctf on the Hack Club Slack.</p></details>
     </section>
-
-    <div class="two">
-      <section id="rules" class="panel">
-        <img src="art/deltea_sheriff.png" alt="A dinosaur in a sheriff hat" class="dino corner">
-        <h2 class="title">The law round here</h2>
-        <ul class="rules">
-          <li><b>Only hack the lab.</b> Real sites, school networks and other people's stuff are off limits. Always.</li>
-          <li><b>No flag sharing.</b> Hints in #ctf are cool. Pasting flags is not.</li>
-          <li><b>Traps must be solvable.</b> If the reviewer can't solve it from your writeup, it comes back to you.</li>
-          <li><b>Don't attack the infrastructure.</b> Found a real bug in the platform? Tell us in #ctf.</li>
-        </ul>
-      </section>
-
-      <section id="faq" class="panel">
-        <img src="art/roydeva026-dinohacker.png" alt="A dinosaur asleep at a laptop" class="dino corner">
-        <h2 class="title">FAQ</h2>
-        <details><summary>Who can join?</summary><p>Any Hack Clubber aged 13 to 18. Never done a CTF? The flag drop starts easy.</p></details>
-        <details><summary>What counts as a trap?</summary><p>Web, crypto, pwn, rev, forensics or misc. It needs a <code>flag{...}</code>, a writeup, and a Dockerfile if it runs as a server.</p></details>
-        <details><summary>What time counts?</summary><p>Hours Hackatime logs on your challenge repo: the vulnerable app, the solve script and the writeup.</p></details>
-        <details><summary>What's the prize?</summary><p>One fixed prize when you hit the hour goal. Details drop soon in #ctf.</p></details>
-        <details><summary>Can I use AI?</summary><p>To learn, sure. The trap and the writeup have to be yours. Reviewers can tell.</p></details>
-        <details><summary>Is this legal?</summary><p>Yes. Everything here is built to be attacked and you have permission. The same tricks on a real site without permission are illegal. Don't.</p></details>
-      </section>
-    </div>
 
     <footer class="foot">
       <div class="badges">
