@@ -105,20 +105,18 @@ section { margin-bottom: 30px; }
   cursor: pointer;
 }
 .typed::after { content: "\2588"; animation: blink 1s steps(2) infinite; color: #55ff55; }
-.flagwrap { position: relative; padding: 0 0 60px 22px; margin: 6px 0 24px; max-width: 600px; }
-.pole { position: absolute; left: 0; top: 0; bottom: 0; width: 24px; height: 100%; }
-.knob { position: absolute; left: 0; top: -12px; width: 24px; height: 24px; }
+.flagwrap { margin: 0 0 26px; max-width: 640px; }
 .cloth { position: relative; }
-.cloth-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cloth-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 0 rgba(0,0,0,.6)); }
 .cloth-text {
   position: relative;
-  padding: 30px 40px 26px 34px;
+  padding: 58px 120px 60px 40px;
   color: #fff;
-  font: 25px/1.25 "Patrick Hand", "Comic Sans MS", cursive;
-  transform: rotate(-.6deg);
+  font: 26px/1.22 "Patrick Hand", "Comic Sans MS", cursive;
+  transform: rotate(1.5deg);
 }
 .cloth-text p { margin: 0 0 12px; }
-.cloth-text .sign { margin: 0; text-align: right; font-size: 28px; }
+.cloth-text .sign { margin: 0; font-size: 28px; }
 
 .brief-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
@@ -309,6 +307,7 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
   .hud { gap: 12px; font-size: 11px; }
 }
 @media (max-width: 560px) {
+  .cloth-text { padding: 52px 70px 56px 26px; font-size: 22px; }
   .logo img { height: 38px; }
   .log-steps li { grid-template-columns: 1fr; gap: 6px; }
   .log-steps .dino { width: 120px; height: 90px; }
