@@ -94,16 +94,6 @@ section { margin-bottom: 30px; }
 .caption span { font-size: 16px; color: #888; }
 
 .brief { flex: 1; min-width: 0; }
-.brief-head { font-family: "VT323", monospace; color: #888; text-transform: uppercase; letter-spacing: .08em; font-size: 18px; margin-bottom: 10px; }
-.stamp {
-  display: inline-block;
-  color: #ff5555;
-  border: 2px solid #ff5555;
-  padding: 1px 8px;
-  margin-right: 8px;
-  font-weight: bold;
-  transform: rotate(-4deg);
-}
 .typed {
   margin: 0 0 18px;
   min-height: 520px;
