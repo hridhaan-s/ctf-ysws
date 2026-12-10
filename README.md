@@ -36,7 +36,7 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
-There's a warmup flag hidden on the homepage. Go find it.
+There are 5 flags hidden around the site. Good luck.
 
 ## Come hang out
 

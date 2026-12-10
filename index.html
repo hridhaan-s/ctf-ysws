@@ -12,24 +12,25 @@
   <div class="page">
     <header class="top">
       <a href="#" class="logo"><img src="logo.png" alt="Hack Club CTF"></a>
-      <a href="#" class="btn btn-yellow btn-sm">Sign in</a>
+      <a href="#" class="btn btn-yellow btn-sm" id="signin">Sign in</a>
     </header>
 
     <div class="shell">
       <nav class="tabs">
-        <a href="#" class="on">Home</a>
-        <a href="#library">Library</a>
-        <a href="https://portal.ctf.hackclub.com/ctfd/">Lab</a>
-        <a href="#how">How it works</a>
-        <a href="#rules">Rules</a>
-        <a href="#faq">FAQ</a>
-        <span class="tabs-status"><b class="blink">&#9679;</b> lab online</span>
+        <a href="#" class="on">home</a>
+        <a href="#library">library</a>
+        <a href="https://portal.ctf.hackclub.com/ctfd/">lab</a>
+        <a href="#how">how</a>
+        <a href="#rules">rules</a>
+        <a href="#faq">faq</a>
+        <a href="#hunt" class="tabs-status"><b class="blink">&#9679;</b> flags found <span class="found">0</span>/5</a>
       </nav>
+      <div class="ticker"><div class="ticker-track"><span>&gt; there are 5 flags hidden on this site</span><span>&gt; only hack the lab, never real sites</span><span>&gt; ship a challenge, hit 10 hrs, get a prize</span><span>&gt; stuck? ask in #ctf</span><span>&gt; robots are bad at keeping secrets</span><span>&gt; there are 5 flags hidden on this site</span><span>&gt; only hack the lab, never real sites</span><span>&gt; ship a challenge, hit 10 hrs, get a prize</span><span>&gt; stuck? ask in #ctf</span><span>&gt; robots are bad at keeping secrets</span></div></div>
 
       <div class="inner">
         <section class="hero">
           <div class="hero-text">
-            <h1>Break real stuff.<br>Build real stuff.<br>Get free stuff.</h1>
+            <h1><span class="glitch" data-text="Break real stuff.">Break real stuff.</span><br>Build real stuff.<br>Get free stuff.</h1>
             <p>A free Hack Club program for ages 13 to 18. Build your own CTF challenges, log the hours on Hackatime, and get a prize. Every challenge you ship goes into the library, so every Hack Clubber can practise on it.</p>
             <div class="hero-btns">
               <a href="https://portal.ctf.hackclub.com/ctfd/" class="btn btn-green btn-lg">Enter the lab</a>
@@ -45,7 +46,7 @@ Welcome to the Hack Club CTF lab.
 <span class="g">hacker@club</span>:<span class="b">~</span>$ <span class="cursor">_</span></pre>
         </section>
 
-        <div class="hatch"></div>
+        <hr class="rule">
 
         <div class="cols">
           <main class="main">
@@ -135,7 +136,7 @@ Welcome to the Hack Club CTF lab.
 
           <aside class="side">
             <div class="box">
-              <div class="box-head">The deal</div>
+              <div class="box-head"><span>~/</span>the_deal</div>
               <div class="box-body deal">
                 <div class="deal-big">10 hrs</div>
                 <div class="deal-arrow">&#8595;</div>
@@ -146,10 +147,17 @@ Welcome to the Hack Club CTF lab.
               </div>
             </div>
 
-            <div class="box" id="warmup" data-x="ZmxhZ3t2aWV3X3NvdXJjZV9pc19hX2hhY2tlcl9tb3ZlfQ==">
-              <div class="box-head red">Warmup challenge</div>
+            <div class="box" id="hunt" data-x="ZmxhZ3t2aWV3X3NvdXJjZV9pc19hX2hhY2tlcl9tb3ZlfQ==">
+              <div class="box-head red"><span>~/</span>flag_hunt</div>
               <div class="box-body">
-                <p class="small">The flag is hidden somewhere on this page. Real hackers read the source.</p>
+                <p class="small">5 flags are hidden on this site. Find them all.</p>
+                <ul class="hunt">
+                  <li data-i="0">real hackers read the source</li>
+                  <li data-i="1">devs leave stuff in the console</li>
+                  <li data-i="2">robots are bad at secrets</li>
+                  <li data-i="3">the site thinks you're a guest</li>
+                  <li data-i="4">some codes never die</li>
+                </ul>
                 <form id="flagform" autocomplete="off">
                   <input type="text" id="flag" placeholder="flag{...}" spellcheck="false">
                   <button type="submit" class="btn btn-green btn-sm">Submit</button>
@@ -159,7 +167,7 @@ Welcome to the Hack Club CTF lab.
             </div>
 
             <div class="box">
-              <div class="box-head blue">Categories</div>
+              <div class="box-head blue"><span>~/</span>categories</div>
               <div class="box-body">
                 <ul class="catlist">
                   <li><span class="cat web">web</span> break websites</li>
@@ -172,7 +180,7 @@ Welcome to the Hack Club CTF lab.
             </div>
 
             <div class="box">
-              <div class="box-head">Hang out</div>
+              <div class="box-head green"><span>~/</span>hang_out</div>
               <div class="box-body">
                 <p class="small">Stuck? Want hints? Showing off a solve? Come to <a href="https://app.slack.com/client/T0266FRGM/C76JMB0DC/">#ctf</a> on the Hack Club Slack.</p>
               </div>
@@ -190,6 +198,7 @@ Welcome to the Hack Club CTF lab.
         </div>
         <p>Made by Hack Clubbers, for Hack Clubbers. Only hack what you're allowed to hack.</p>
       </footer>
+      <div id="toast" class="toast"></div>
     </div>
   </div>
   <script src="app.js"></script>
