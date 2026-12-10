@@ -15,10 +15,15 @@
 <body>
   <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate" id="gate">
-      <p class="gate-kicker">Hack Club CTF // incoming transmission</p>
-      <h1 class="gate-title" id="gate-title">so you wanna be a <span class="glitch" data-text="REAL HACKER???">REAL HACKER???</span></h1>
-      <button type="button" class="gate-btn" id="gate-btn">[ &gt; START HACKING ]</button>
-      <p class="gate-hint">sound on for the full experience</p>
+      <p class="gate-scrawl">so you wanna...</p>
+      <h1 class="gate-art" id="gate-title"><img src="art/be-a-real-hacker-light.png" alt="So you wanna be a real hacker?"></h1>
+      <span class="gate-q" aria-hidden="true">???</span>
+      <img src="art/sorenblank_Thief_Dino.png" alt="" class="gate-dino">
+      <svg class="gate-arrow" viewBox="0 0 220 120" aria-hidden="true"><path d="M8 20 C70 6 150 18 180 70 M160 66 L182 74 L186 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="gate-go">
+        <button type="button" class="gate-btn" id="gate-btn">start hacking &rarr;</button>
+        <p class="gate-hint">(turn your sound up)</p>
+      </div>
     </div>
     <div class="term" id="term" hidden>
       <pre class="term-out" id="term-out" aria-live="polite"></pre>
