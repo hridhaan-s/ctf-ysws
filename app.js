@@ -6,17 +6,13 @@ const hashes = [
   "f27bef5546ea08dd992c1d781f2341fcc87f3f372b193b76215328184fcf91bf"
 ];
 
-const points = [100, 200, 100, 200, 300];
-
 const reveal = s => atob([...s].reverse().join(""));
 const $ = id => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let found = JSON.parse(localStorage.getItem("hcctf-found") || "[]");
 
 function render() {
-  const score = found.reduce((t, i) => t + points[i], 0);
-  document.querySelectorAll(".found").forEach(el => el.textContent = found.length);
-  document.querySelectorAll(".score").forEach(el => el.textContent = score);
   document.querySelectorAll(".clues li").forEach(li => li.classList.toggle("got", found.includes(+li.dataset.i)));
   document.querySelectorAll(".suspect").forEach(el => el.classList.toggle("caught", el.dataset.flags.split(",").every(f => found.includes(+f))));
 }
@@ -27,6 +23,49 @@ function pop(head, text) {
   $("pop").classList.add("show");
   clearTimeout(pop.t);
   pop.t = setTimeout(() => $("pop").classList.remove("show"), 5000);
+}
+
+function confetti(count, originX, originY) {
+  if (reduced) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = "confetti";
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const dpr = devicePixelRatio || 1;
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  ctx.scale(dpr, dpr);
+  const colors = ["#ec3750", "#55ff55", "#55ffff", "#ffff55", "#ff55ff", "#ffffff"];
+  const bits = Array.from({ length: count }, () => {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+    const speed = 7 + Math.random() * 9;
+    return {
+      x: originX, y: originY,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+      r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+      c: colors[Math.floor(Math.random() * colors.length)]
+    };
+  });
+  const start = performance.now();
+  (function frame(now) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    bits.forEach(b => {
+      b.vy += 0.28;
+      b.vx *= 0.99;
+      b.x += b.vx;
+      b.y += b.vy;
+      b.r += b.vr;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.r);
+      ctx.fillStyle = b.c;
+      ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 2)));
+      ctx.restore();
+    });
+    if (now - start < 3500) requestAnimationFrame(frame);
+    else canvas.remove();
+  })(start);
 }
 
 async function sha256(text) {
@@ -53,7 +92,23 @@ $("flagform").addEventListener("submit", async e => {
   }
   found.push(i);
   localStorage.setItem("hcctf-found", JSON.stringify(found));
-  const links = [...document.querySelectorAll('.bar a[href^="#"]')];
+  render();
+  const box = $("flagform").getBoundingClientRect();
+  const left = 5 - found.length;
+  msg.className = "small ok";
+  msg.textContent = left ? `Got it! ${left} to go.` : "That's all 5!";
+  if (left) {
+    confetti(90, box.left + box.width / 2, box.top);
+    pop("FLAG CAPTURED", `Nice. ${left} to go.`);
+  } else {
+    confetti(160, innerWidth * 0.25, innerHeight * 0.9);
+    setTimeout(() => confetti(160, innerWidth * 0.75, innerHeight * 0.9), 250);
+    setTimeout(() => confetti(160, innerWidth * 0.5, innerHeight * 0.9), 500);
+    pop("ALL 5 FLAGS", "The Raptor Gang is finished. Now go build a trap.");
+  }
+});
+
+const links = [...document.querySelectorAll('.bar a[href^="#"]')];
 const spy = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
@@ -62,13 +117,7 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 links.forEach(l => { const t = document.querySelector(l.getAttribute("href")); if (t) spy.observe(t); });
 
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".held-flag animate").forEach(el => el.remove());
-
-render();
-  msg.className = "small ok";
-  msg.textContent = `+${points[i]} pts`;
-  pop("FLAG CAPTURED", found.length === 5 ? "All 5 back. The Raptor Gang is finished. Now go build a trap." : `+${points[i]} pts. ${5 - found.length} to go.`);
-});
+if (reduced) document.querySelectorAll(".held-flag animate").forEach(el => el.remove());
 
 console.log("%c HACK CLUB CTF ", "background:#ec3750;color:#fff;font:bold 20px monospace;padding:4px 8px");
 console.log("%cdino.exe was here. he left this behind:", "color:#33d6a6;font:14px monospace");
