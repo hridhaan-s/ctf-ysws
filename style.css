@@ -501,7 +501,6 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .brief { max-width: 680px; margin: 0 auto; padding: 0; }
 .letter { font: 26px/1.45 "VT323", monospace; color: #ddd; }
 .letter p { margin: 0 0 18px; }
-.letter p:first-of-type { color: #55ff55; margin-bottom: 6px; }
 .letter .sign { margin: 6px 0 0; font: 30px "Patrick Hand", cursive; color: #ec3750; text-align: right; transform: rotate(-3deg); }
 html, body { overflow-x: clip; }
 
