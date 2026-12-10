@@ -61,6 +61,8 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 links.forEach(l => { const t = document.querySelector(l.getAttribute("href")); if (t) spy.observe(t); });
 
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".cloth-bg animate").forEach(el => el.remove());
+
 render();
   msg.className = "small ok";
   msg.textContent = `+${points[i]} pts`;
