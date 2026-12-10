@@ -471,6 +471,9 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 .credit-note li span { color: #7a6a3a; font-size: 17px; }
 .cn-foot { margin: 8px 0 0; font-size: 17px; color: #7a6a3a; }
 .cn-foot a { color: #22306a; }
+.bar .soon { position: relative; font-size: 21px; color: #555; cursor: not-allowed; white-space: nowrap; }
+.bar .soon small { position: absolute; left: 50%; top: -13px; transform: translateX(-50%) rotate(-4deg); font: 14px "Patrick Hand", cursive; color: #ffff55; white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) { .credit-note { transition: none; } }
 
 @media (max-width: 560px) { .foot-in { padding: 0 16px; } .foot-cols { gap: 30px 50px; } .band { margin: 30px -16px; } .doc-h { font-size: 26px; } }
