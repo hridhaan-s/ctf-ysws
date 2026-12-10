@@ -292,7 +292,6 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
   .ticket { max-width: 280px; margin: 10px auto 0; }
   .two { grid-template-columns: 1fr; }
   .hud { gap: 12px; font-size: 11px; }
-  .hud > div:first-child { display: none; }
 }
 @media (max-width: 560px) {
   .top { flex-direction: column; }
