@@ -13,9 +13,72 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let found = JSON.parse(localStorage.getItem("hcctf-found") || "[]");
 
 function render() {
-  document.querySelectorAll(".clues li").forEach(li => li.classList.toggle("got", found.includes(+li.dataset.i)));
+  document.querySelectorAll("[data-i]").forEach(el => el.classList.toggle("got", found.includes(+el.dataset.i)));
   document.querySelectorAll(".suspect").forEach(el => el.classList.toggle("caught", el.dataset.flags.split(",").every(f => found.includes(+f))));
+  const prog = $("pack-progress");
+  if (prog) prog.textContent = `${found.length}/5 flags caught.`;
 }
+
+const library = (() => {
+  const list = $("lib-list");
+  if (!list || !window.CTF_CHALLENGES) return null;
+  const all = window.CTF_CHALLENGES;
+  const cats = Object.keys(window.CTF_CATEGORIES);
+  const diffs = ["easy", "medium", "hard"];
+  const state = { q: "", cat: "all", diff: "all" };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const count = c => all.filter(ch => ch.cat === c).length;
+  const empty = cats.filter(c => !count(c));
+
+  const chip = (group, value, label, n) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (value !== "all" && group === "cat" ? " cat-" + value : "");
+    b.dataset.value = value;
+    b.setAttribute("aria-pressed", String(state[group] === value));
+    b.innerHTML = esc(label) + (n === undefined ? "" : ` <small>${n}</small>`);
+    b.addEventListener("click", () => { state[group] = value; draw(); });
+    return b;
+  };
+
+  const draw = () => {
+    $("lib-cats").replaceChildren(chip("cat", "all", "all", all.length), ...cats.map(c => chip("cat", c, c, count(c))));
+    $("lib-diffs").replaceChildren(chip("diff", "all", "any level"), ...diffs.map(d => chip("diff", d, d)));
+    const q = state.q.trim().toLowerCase();
+    const shown = all.filter(ch =>
+      (state.cat === "all" || ch.cat === state.cat) &&
+      (state.diff === "all" || ch.diff === state.diff) &&
+      (!q || [ch.name, ch.cat, ch.clue, ch.author, ch.pack].join(" ").toLowerCase().includes(q)));
+    list.replaceChildren(...shown.map(ch => {
+      const li = document.createElement("li");
+      li.className = "ch cat-" + ch.cat;
+      li.dataset.i = ch.flag;
+      li.innerHTML = `<details><summary><span class="ch-box" aria-hidden="true"></span><span class="ch-name">${esc(ch.name)}</span><span class="ch-cat">${esc(ch.cat)}</span><span class="ch-diff d-${esc(ch.diff)}">${esc(ch.diff)}</span><span class="ch-by">by ${esc(ch.author)}</span></summary><div class="ch-body"><p>${esc(ch.clue)}</p><p class="ch-where">where: right here on this site${ch.pack ? " &middot; pack: " + esc(ch.pack) : ""}</p><details class="howto"><summary>stuck? show me how</summary><ol>${ch.howto}</ol></details></div></details>`;
+      return li;
+    }));
+    const msg = $("lib-empty");
+    if (!shown.length) {
+      msg.hidden = false;
+      msg.innerHTML = state.cat !== "all" && !count(state.cat)
+        ? `No <b>${esc(state.cat)}</b> challenges yet. ${esc(window.CTF_CATEGORIES[state.cat])} <a href="#build">Be the first to build one &rarr;</a>`
+        : `Nothing matches that. <button type="button" class="linkish" id="lib-reset">Clear filters</button>`;
+      const r = $("lib-reset");
+      if (r) r.addEventListener("click", () => { state.q = ""; state.cat = "all"; state.diff = "all"; $("lib-q").value = ""; draw(); });
+    } else msg.hidden = true;
+    $("lib-shelves").innerHTML = empty.length && state.cat === "all"
+      ? `Empty shelves: ${empty.map(c => `<b class="cat-${c}">${c}</b>`).join(" &middot; ")}. <a href="#build">Be the first to build one &rarr;</a>`
+      : "";
+    render();
+  };
+
+  $("lib-q").addEventListener("input", e => { state.q = e.target.value; draw(); });
+  const n = all.length, filled = cats.length - empty.length;
+  $("lib-count").textContent = `${n} challenge${n === 1 ? "" : "s"} on the shelves`;
+  const stat = $("lib-stat");
+  if (stat) stat.textContent = `${n} challenges · ${filled} of ${cats.length} categories stocked · more as Hack Clubbers ship them`;
+  draw();
+  return { draw };
+})();
 
 function pop(head, text) {
   $("pop").querySelector("b").textContent = head;

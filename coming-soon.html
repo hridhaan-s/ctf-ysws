@@ -29,7 +29,7 @@
   <div class="tape-band tape-bot" aria-hidden="true"><span>COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot; COMING SOON &middot; DO NOT CROSS &middot;</span></div>
   <script>
     const p = new URLSearchParams(location.search).get("p");
-    const names = { labs: "/labs", team: "/ctf-team", signin: "/sign-in" };
+    const names = { labs: "/labs", team: "/ctf-team", signin: "/sign-in", submit: "/submit" };
     if (names[p]) document.getElementById("soon-path").textContent = names[p];
   </script>
 </body>

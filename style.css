@@ -563,6 +563,73 @@ kbd { display: inline-block; padding: 0 6px; font: 0.9em "VT323", monospace; col
 .suspect-slot span:last-child { display: block; margin-top: 6px; font: 18px "VT323", monospace; color: #ec3750; }
 .join { margin-top: 0; }
 .steps a { color: #ec3750; }
+.cat-misc { --c: #ffff55; }
+.hero-name { display: block; margin-bottom: 4px; font-weight: normal; color: #fff; font-size: 1.15em; }
+.library { max-width: 1000px; margin: 40px auto 30px; }
+.library > .title { text-align: center; }
+.library > .title .note { display: block; margin: 8px 0 0; font-size: 20px; }
+.lib-tools { display: flex; flex-direction: column; gap: 12px; margin: 26px 0 30px; }
+.lib-search { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid #333; background: #050505; font: 24px "VT323", monospace; color: #55ff55; }
+.lib-search:focus-within { border-color: #55ff55; }
+.lib-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font: inherit; color: #fff; }
+.lib-search input::placeholder { color: #555; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 2px 12px; font: 21px "VT323", monospace; color: var(--c, #aaa); background: none; border: 1px solid #333; cursor: pointer; transition: border-color .14s, background .14s; }
+.chip small { font-size: 16px; color: #666; }
+.chip:hover { border-color: var(--c, #888); }
+.chip[aria-pressed="true"] { border-color: var(--c, #fff); background: #151515; color: var(--c, #fff); }
+.chip:focus-visible { outline: 2px solid #55ff55; outline-offset: 2px; }
+.pack { margin: 0 0 40px; padding: 28px 24px 34px; border: 1px dashed #333; }
+.pack-head { text-align: center; margin-bottom: 6px; }
+.pack-kicker { margin: 0; font: 19px "VT323", monospace; letter-spacing: .2em; text-transform: uppercase; color: #ec3750; }
+.pack-title { margin: 4px 0 6px; font: 26px "Press Start 2P", monospace; color: #fff; }
+.pack-sub { margin: 0; font: 21px "Patrick Hand", cursive; color: #aaa; }
+.pack-sub span { color: #55ff55; }
+.posters-sm { margin-top: 16px; }
+.posters-sm .suspect { width: 230px; }
+.pack .turnin { margin-top: 70px; }
+.lib-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #222; }
+.ch { border-bottom: 1px solid #222; }
+.ch > details > summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) 110px 90px 170px; align-items: center; gap: 12px; padding: 12px 6px; font: 23px "VT323", monospace; color: #ddd; cursor: pointer; list-style: none; }
+.ch > details > summary::after, .ch > details[open] > summary::after { content: none; }
+.ch > details > summary:hover { background: #0b0b0b; }
+.ch-box::before { content: "\2610"; color: #555; font-size: 22px; }
+.ch.got .ch-box::before { content: "\2611"; color: #55ff55; }
+.ch.got .ch-name { color: #55ff55; }
+.ch-name { color: #fff; }
+.ch-cat { color: var(--c); }
+.ch-diff { color: #888; }
+.ch-diff.d-easy { color: #55ff55; }
+.ch-diff.d-medium { color: #ffff55; }
+.ch-diff.d-hard { color: #ff5555; }
+.ch-by { color: #666; text-align: right; }
+.ch-body { padding: 0 6px 16px 48px; font: 21px/1.35 "VT323", monospace; color: #bbb; }
+.ch-body p { margin: 0 0 6px; }
+.ch-where { color: #666; }
+.ch-body .howto > summary { color: #ff5555; font-size: 19px; }
+.ch-body .howto ol { color: #ccc; font: 20px/1.35 "VT323", monospace; }
+.ch-body .howto code { color: #ffff55; background: #151515; font: inherit; }
+.ch-body .howto kbd { color: #fff; background: #222; border-color: #555; font-size: 17px; }
+.lib-empty, .lib-shelves { margin: 16px 0 0; font: 22px "VT323", monospace; color: #888; }
+.lib-empty b, .lib-shelves b { font-weight: normal; color: var(--c, #fff); }
+.lib-empty a, .lib-shelves a { color: #ec3750; }
+.linkish { padding: 0; font: inherit; color: #ec3750; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.doc-lede .tag { color: #ec3750; }
+.doc-lede .cm { color: #666; }
+.build-btns { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+.info-note { font: 20px "VT323", monospace; color: #55ff55; }
+.team-strip { max-width: 720px; margin: 70px auto; padding: 20px 24px; border-left: 3px solid #ec3750; background: #070707; font: 22px/1.35 "VT323", monospace; color: #bbb; }
+.team-strip p { margin: 0 0 8px; }
+.team-strip b { font-weight: normal; color: #fff; }
+.faq { margin-top: 0; }
+@media (max-width: 760px) {
+  .ch > details > summary { grid-template-columns: 26px minmax(0, 1fr) auto; row-gap: 2px; }
+  .ch-diff, .ch-by { grid-column: 2 / -1; text-align: left; font-size: 19px; }
+  .ch-body { padding-left: 38px; }
+  .pack { padding: 22px 12px 26px; }
+  .pack-title { font-size: 18px; }
+}
+
 @media (max-width: 760px) {
   .files { grid-template-columns: 1fr; }
   .file:nth-child(n) { margin-top: 0; }
@@ -611,6 +678,7 @@ kbd { display: inline-block; padding: 0 6px; font: 0.9em "VT323", monospace; col
   .turnin { margin-top: 24px; }
   .peek { display: none; }
   .env-stamp { font-size: 18px; }
+  .env-head { margin-top: 34px; }
   #flagform { flex-direction: column; }
   .logo img { height: 38px; }
 }

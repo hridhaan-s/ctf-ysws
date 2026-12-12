@@ -2,11 +2,11 @@
 
 ![Hack Club CTF](logo.png)
 
-Hack Club CTF used to be a one-weekend thing. Now it's a YSWS (You Ship, We Ship).
+Hack Club CTF used to be a one-weekend thing. Now it's the Hack Club CTF Library: free hacking challenges built by Hack Clubbers, open to practise on any time.
 
-You build a CTF challenge, we ship you a prize. Your challenge then lives in the library forever, so other Hack Clubbers can practise on it whenever they want.
+The library is stocked through a YSWS (You Ship, We Ship): you build a CTF challenge, we ship you a prize, and your challenge joins the library with your name on it.
 
-## How it works
+## Building a challenge
 
 1. **Build a challenge.** A leaky web app, a busted cipher, a binary with a bug, a pcap with secrets in it. Whatever you want people to break.
 2. **Track your time.** Hackatime logs your hours while you build.
@@ -15,7 +15,7 @@ You build a CTF challenge, we ship you a prize. Your challenge then lives in the
 
 ## Categories
 
-`web` `crypto` `pwn` `rev` `forensics`
+`web` `crypto` `pwn` `rev` `forensics` `misc`
 
 ## Rules
 
@@ -37,6 +37,10 @@ python3 -m http.server
 Then open http://localhost:8000.
 
 There are 5 flags hidden around the site. Good luck.
+
+## Adding a challenge to the library
+
+Every challenge is one entry in `challenges.js`. Add an object to `CTF_CHALLENGES` with a `name`, a `cat` (one of the keys in `CTF_CATEGORIES`), a `diff` (`easy`, `medium` or `hard`), an `author`, a `clue` and the `howto` steps. The library page picks it up on its own: search, filters, the challenge count and the "empty shelves" line all update.
 
 The dino drawings come from [rawr.hackclub.com](https://rawr.hackclub.com/), drawn by Hack Clubbers.
 
