@@ -73,7 +73,7 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-$("flagform").addEventListener("submit", async e => {
+$("flagform")?.addEventListener("submit", async e => {
   e.preventDefault();
   const guess = $("flag").value.trim();
   const msg = $("flagmsg");
@@ -114,10 +114,10 @@ function openFinale() {
   $("finale-go").focus();
 }
 function closeFinale() { $("finale").hidden = true; }
-$("finale-close").addEventListener("click", closeFinale);
-$("finale-go").addEventListener("click", closeFinale);
-$("finale").addEventListener("click", e => { if (e.target.id === "finale") closeFinale(); });
-addEventListener("keydown", e => { if (e.key === "Escape" && !$("finale").hidden) closeFinale(); });
+$("finale-close")?.addEventListener("click", closeFinale);
+$("finale-go")?.addEventListener("click", closeFinale);
+$("finale")?.addEventListener("click", e => { if (e.target.id === "finale") closeFinale(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("finale") && !$("finale").hidden) closeFinale(); });
 
 const logLines = [
   "nmap -sV 10.13.37.0/24",
