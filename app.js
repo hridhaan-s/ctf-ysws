@@ -99,7 +99,8 @@ $("flagform").addEventListener("submit", async e => {
   msg.textContent = left ? `Got it! ${left} to go.` : "That's all 5!";
   if (left) {
     confetti(90, box.left + box.width / 2, box.top);
-    pop("FLAG CAPTURED", `Nice. ${left} to go.`);
+    if (found.length === 1) pop("YOUR FIRST FLAG", "That's it. That's a CTF. You found something hidden and proved it. 4 more to go.");
+    else pop("FLAG CAPTURED", `Nice. ${left} to go.`);
   } else {
     confetti(160, innerWidth * 0.25, innerHeight * 0.9);
     setTimeout(() => confetti(160, innerWidth * 0.75, innerHeight * 0.9), 250);

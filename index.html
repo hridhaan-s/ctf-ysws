@@ -16,6 +16,7 @@
       <a href="#" class="logo"><img src="logo.png" alt="Hack Club CTF"></a>
       <nav class="bar">
         <a href="#briefing">Briefing</a>
+        <a href="#what">What's a CTF?</a>
         <a href="coming-soon.html?p=labs" class="soon">/labs <small>coming soon</small></a>
         <a href="coming-soon.html?p=team" class="soon">/ctf team <small>coming soon</small></a>
         <a href="#faq">FAQ</a>
@@ -54,6 +55,28 @@
       </div>
     </section>
 
+    <section id="what" class="what">
+      <h2 class="title">What even is a CTF?</h2>
+      <p class="what-lede">Think scavenger hunt, but on a computer.</p>
+      <ol class="what-steps">
+        <li><b>Someone hides a secret code</b> inside a website, a file or a program. That code is the <em>flag</em>, and it looks like <code>flag{something}</code>.</li>
+        <li><b>You poke around until you find it.</b> Look where normal visitors don't: the page's code, hidden files, settings. Everything here is built to be poked at, so you can't break anything real.</li>
+        <li><b>You paste it in the box.</b> That's it. You just captured a flag.</li>
+      </ol>
+      <p class="what-note">No experience needed. Nobody starts out knowing this stuff. You learn it one flag at a time.</p>
+
+      <div class="first" id="first">
+        <h3 class="first-h">Your first flag in 30 seconds</h3>
+        <ol class="first-steps">
+          <li>On a computer, press <kbd>F12</kbd>. <span>(Or right-click anywhere on this page and pick <b>Inspect</b>. On a Mac: <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd>.)</span></li>
+          <li>A panel opens. Click the tab called <b>Console</b>.</li>
+          <li>Find the yellow line that starts with <code>flag{</code>. Copy the whole thing, including the <code>}</code>.</li>
+          <li>Paste it into the evidence envelope below and hit <b>Turn it in</b>.</li>
+        </ol>
+        <p class="first-phone">On a phone? Most flags need a computer, so grab a laptop or a school computer for this part.</p>
+      </div>
+    </section>
+
     <section id="wanted">
       <h2 class="title">Most wanted <span class="hand note">5 flags are hidden on this site</span></h2>
       <div class="turnin">
@@ -81,8 +104,8 @@
               <div class="poster-bounty">REWARD: bragging rights</div>
               <div class="seen">last seen</div>
               <ul class="clues hand">
-                <li data-i="2"><b>beep boop</b><br>Sneaking past robots.txt. Robots are awful at keeping secrets.</li>
-                <li data-i="3"><b>who goes there</b><br>Convinced the site you're just a guest, using a cookie. Change its mind.</li>
+                <li data-i="2"><b>beep boop</b><br>Sneaking past robots.txt. Robots are awful at keeping secrets.<details class="howto"><summary>stuck? show me how</summary><ol><li>Click the address bar at the top of your browser.</li><li>Add <code>/robots.txt</code> to the end of the site address and press Enter.</li><li>It lists a page robots aren't allowed to visit. Change the address to that page.</li><li>The flag is waiting there.</li></ol></details></li>
+                <li data-i="3"><b>who goes there</b><br>Convinced the site you're just a guest, using a cookie. Change its mind.<details class="howto"><summary>stuck? show me how</summary><ol><li>Press <kbd>F12</kbd> and open the <b>Application</b> tab (in Firefox it's called <b>Storage</b>).</li><li>On the left, open <b>Cookies</b> and click this site.</li><li>Find <code>role</code>. Double-click its value <code>guest</code> and change it to <code>admin</code>.</li><li>Refresh the page. The <b>Sign in</b> button turns into <b>admin panel</b>. Click it.</li></ol></details></li>
               </ul>
               <div class="stamp">CAUGHT</div>
             </figure>
@@ -96,8 +119,8 @@
               <div class="poster-bounty">REWARD: eternal glory</div>
               <div class="seen">last seen</div>
               <ul class="clues hand">
-                <li data-i="0"><b>view source</b><br>Stashed one inside this very page. Read the source. It won't look like a flag at first.</li>
-                <li data-i="4"><b>old school</b><br>Knows a cheat code from 1986. Ten buttons. It works right here.</li>
+                <li data-i="0"><b>view source</b><br>Stashed one inside this very page. Read the source. It won't look like a flag at first.<details class="howto"><summary>stuck? show me how</summary><ol><li>Press <kbd>Ctrl</kbd>+<kbd>U</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>U</kbd>) to see the page's code.</li><li>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> and search for <code>data-x</code>.</li><li>Copy the jumbled text inside the quotes. It's the flag in disguise, written in a code called base64.</li><li>Back on this page, open the Console (<kbd>F12</kbd>) and type <code>atob("paste it here")</code>, then press Enter. Out comes the flag.</li></ol></details></li>
+                <li data-i="4"><b>old school</b><br>Knows a cheat code from 1986. Ten buttons. It works right here.<details class="howto"><summary>stuck? show me how</summary><ol><li>Click an empty spot on this page so it's listening.</li><li>Press these keys in order: <kbd>&uarr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>&darr;</kbd> <kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>B</kbd> <kbd>A</kbd></li><li>Something happens. Read the popup.</li></ol></details></li>
               </ul>
               <div class="stamp">CAUGHT</div>
             </figure>
@@ -111,7 +134,7 @@
               <div class="poster-bounty">REWARD: one (1) high five</div>
               <div class="seen">last seen</div>
               <ul class="clues hand">
-                <li data-i="1"><b>dev tools</b><br>Left a note where only developers look. Press F12 and poke around.</li>
+                <li data-i="1"><b>dev tools</b><br>Left a note where only developers look. Press F12 and poke around.<details class="howto"><summary>stuck? show me how</summary><ol><li>This is the one from <a href="#first">Your first flag</a>. Press <kbd>F12</kbd>.</li><li>Click <b>Console</b> and copy the yellow <code>flag{...}</code> line.</li></ol></details></li>
               </ul>
               <div class="stamp">CAUGHT</div>
             </figure>
@@ -135,7 +158,9 @@
       </div>
 
       <h3 class="doc-h" id="faq"><span class="dh-l">──</span> <span class="dh-n">01</span> <span class="dh-b">┤</span> faq <span class="dh-b">├</span><span class="dh-r" aria-hidden="true"></span></h3>
-      <details><summary>Who can join?</summary><p>Any Hack Clubber aged 13 to 18. Never done a CTF? Catch the Most Wanted first, they start easy.</p></details>
+      <details><summary>Who can join?</summary><p>Any Hack Clubber aged 13 to 18.</p></details>
+      <details><summary>I've never hacked anything. Can I still do this?</summary><p>Yes. That's who this is for. Start with <a href="#first">your first flag</a>, then open the hints: every clue has a "show me how" with the exact steps.</p></details>
+      <details><summary>Does my challenge have to be hard?</summary><p>No. Easy challenges are the most useful ones, because they're how the next beginner learns. A login page with the password hidden in the page's code is a perfectly good first challenge.</p></details>
       <details><summary>What time counts?</summary><p>Hours Hackatime logs on your challenge repo: the vulnerable app, the solve script and the writeup.</p></details>
       <details><summary>Is this legal?</summary><p>Yes. Everything here is built to be attacked and you have permission. The same tricks on a real site without permission are illegal. Don't.</p></details>
       <details><summary>Where do I ask for help?</summary><p>#ctf on the Hack Club Slack.</p></details>

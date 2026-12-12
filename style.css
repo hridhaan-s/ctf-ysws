@@ -505,6 +505,36 @@ code { font-size: 20px; color: #ffff55; background: #0a0a0a; padding: 1px 4px; b
 html, body { overflow-x: clip; }
 
 
+.what { max-width: 680px; margin: 30px auto 60px; }
+.what-lede { margin: 0 0 16px; font: 30px "Patrick Hand", cursive; color: #ffff55; transform: rotate(-1deg); }
+.what-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; font: 24px/1.4 "VT323", monospace; color: #ccc; }
+.what-steps li { counter-increment: s; position: relative; padding: 0 0 16px 46px; }
+.what-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 0; color: #ec3750; }
+.what-steps b { color: #fff; font-weight: normal; }
+.what-steps em { font-style: normal; color: #55ff55; }
+.what code, .first code { padding: 0 4px; color: #ffff55; background: #151515; font: inherit; }
+.what-note { margin: 4px 0 0; font: 22px "Patrick Hand", cursive; color: #aaa; }
+.first { margin: 34px 0 0; padding: 22px 26px; border: 2px dashed #55ff55; }
+.first-h { margin: 0 0 14px; font: 30px "VT323", monospace; color: #55ff55; }
+.first-steps { margin: 0; padding-left: 26px; font: 23px/1.4 "VT323", monospace; color: #ddd; }
+.first-steps li { margin: 0 0 10px; padding-left: 4px; }
+.first-steps li::marker { color: #55ff55; }
+.first-steps span { color: #888; }
+.first-steps b { color: #fff; font-weight: normal; }
+.first-phone { margin: 10px 0 0; font: 20px "Patrick Hand", cursive; color: #888; }
+kbd { display: inline-block; padding: 0 6px; font: 0.9em "VT323", monospace; color: #fff; background: #222; border: 1px solid #555; border-bottom-width: 3px; border-radius: 3px; line-height: 1.2; }
+.howto { margin: 6px 0 0; border: 0; }
+.howto > summary { display: inline; padding: 0; font: 17px "Patrick Hand", cursive; color: #8b1a1a; text-decoration: underline dashed; cursor: pointer; border: 0; }
+.howto > summary::after, .hints[open] .howto > summary::after, .howto[open] > summary::after { content: none; }
+.howto[open] > summary { color: #2a1a08; }
+.howto ol { margin: 6px 0 2px; padding-left: 20px; font-size: 16px; line-height: 1.25; color: #3b2a14; }
+.howto li { margin: 0 0 4px; padding: 0; border: 0; }
+.howto li::before { content: none; }
+.howto code { padding: 0 3px; font: 15px "Courier New", monospace; color: #2a1a08; background: rgba(255,255,255,.4); }
+.howto kbd { font-size: 14px; color: #2a1a08; background: #fff8e8; border-color: #8a7a60; }
+.howto a { color: #8b1a1a; }
+@media (max-width: 560px) { .first { padding: 18px 16px; } .what-steps { font-size: 21px; } }
+
 @media (max-width: 560px) { .soon-title { font-size: 24px; } }
 
 @media (prefers-reduced-motion: reduce) { .credit-note { transition: none; } }
